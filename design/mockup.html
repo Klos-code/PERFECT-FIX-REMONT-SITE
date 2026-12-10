@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfect Fix Remont — koncepcja mobilna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  // ?v=a | b | c — wybór koncepcji kolorystycznej
+  const v = new URLSearchParams(location.search).get('v');
+  if (v) document.documentElement.dataset.theme = v;
+</script>
+<style>
+/* ===== Paleta z logo ===== */
+:root{
+  --navy-900:#1E2631; --navy-800:#232D39; --navy-700:#2D3743; --navy-600:#424C58;
+  --steel-400:#8D99A8; --steel-200:#C9D0D8; --steel-100:#E7EAEE; --paper:#F4F5F7; --white:#fff;
+  --radius:14px;
+}
+/* A — Grafit + pomarańcz budowlany */
+[data-theme="a"]{
+  --accent:#F08A24; --accent-ink:#1E2631; --accent-soft:#FDF0E3;
+  --bg:#F4F5F7; --surface:#fff; --ink:#1E2631; --muted:#5B6674; --line:#E1E5EA;
+  --hero-bg:linear-gradient(160deg,#2D3743 0%,#1E2631 100%); --hero-ink:#fff; --hero-muted:#AEB8C4;
+  --header-bg:#1E2631; --header-ink:#fff; --mark:url(../assets/logo-mark-white.png);
+  --section-alt:#fff; --dark-section:#232D39;
+}
+/* B — Jasna, stalowa (spokojna, „architektoniczna”) */
+[data-theme="b"]{
+  --accent:#2F6FB0; --accent-ink:#fff; --accent-soft:#E6EEF7;
+  --bg:#fff; --surface:#F4F6F8; --ink:#1E2631; --muted:#5B6674; --line:#E1E5EA;
+  --hero-bg:#F4F6F8; --hero-ink:#1E2631; --hero-muted:#5B6674;
+  --header-bg:#fff; --header-ink:#1E2631; --mark:url(../assets/logo-mark-navy.png);
+  --section-alt:#F4F6F8; --dark-section:#1E2631;
+}
+/* C — Ciemna industrialna + żółty ostrzegawczy */
+[data-theme="c"]{
+  --accent:#FFC531; --accent-ink:#1E2631; --accent-soft:rgba(255,197,49,.12);
+  --bg:#1E2631; --surface:#2A3441; --ink:#F2F4F7; --muted:#A3AEBB; --line:#38434F;
+  --hero-bg:#1E2631; --hero-ink:#fff; --hero-muted:#A3AEBB;
+  --header-bg:#1E2631; --header-ink:#fff; --mark:url(../assets/logo-mark-white.png);
+  --section-alt:#232D39; --dark-section:#161C24;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;padding-bottom:76px}
+h1,h2,h3,.brand,.btn,.num{font-family:Montserrat,system-ui,sans-serif}
+.wrap{padding:0 20px}
+section{padding:56px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+[data-theme="b"] .eyebrow{color:var(--accent)}
+.eyebrow::before{content:"";width:18px;height:2px;background:currentColor}
+h2{font-size:27px;line-height:1.2;font-weight:800;margin:12px 0 10px;letter-spacing:-.01em}
+.lead{color:var(--muted)}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;background:var(--header-bg);color:var(--header-ink);display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid rgba(127,140,155,.18)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand i{width:36px;height:38px;background:var(--mark) center/contain no-repeat;display:block}
+.brand b{display:block;font-size:15px;font-weight:700;letter-spacing:.06em;line-height:1.05}
+.brand small{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:600;letter-spacing:.32em;opacity:.8}
+.brand small::before,.brand small::after{content:"";height:1px;width:10px;background:currentColor;opacity:.7}
+.hdr-actions{display:flex;gap:8px}
+.icon-btn{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;border:1px solid rgba(127,140,155,.35);color:inherit}
+.icon-btn.call{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Hero */
+.hero{background:var(--hero-bg);color:var(--hero-ink);padding:34px 0 30px;position:relative;overflow:hidden}
+.hero h1{font-size:33px;line-height:1.12;font-weight:800;letter-spacing:-.02em;margin:14px 0 14px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+[data-theme="b"] .hero h1 em{color:var(--accent)}
+.hero p{color:var(--hero-muted);font-size:16px}
+.cta{display:flex;flex-direction:column;gap:10px;margin:24px 0 18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:12px;font-weight:700;font-size:15.5px;text-decoration:none;border:0}
+.btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 20px -8px var(--accent)}
+.btn-ghost{border:1.5px solid rgba(160,172,186,.45);color:inherit;background:transparent}
+.rating-chip{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--hero-muted)}
+.rating-chip .stars{color:#FFB400;letter-spacing:1px;font-size:14px}
+.rating-chip b{color:var(--hero-ink)}
+.photo{border-radius:var(--radius);position:relative;overflow:hidden;
+  background:
+   linear-gradient(135deg,rgba(255,255,255,.06) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.06) 50%,rgba(255,255,255,.06) 75%,transparent 75%) 0 0/22px 22px,
+   linear-gradient(160deg,#5A6676,#2D3743);}
+.photo span{position:absolute;left:12px;bottom:10px;font:600 11px/1 Inter,sans-serif;color:#fff;background:rgba(30,38,49,.7);padding:6px 9px;border-radius:6px;letter-spacing:.02em}
+.hero .photo{height:210px;margin-top:26px}
+[data-theme="b"] .hero{border-bottom:1px solid var(--line)}
+[data-theme="b"] .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;opacity:.55;mask-image:linear-gradient(180deg,#000,transparent 70%)}
+[data-theme="b"] .hero .wrap{position:relative}
+[data-theme="c"] .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(-45deg,var(--accent) 0 14px,#1E2631 14px 28px)}
+[data-theme="c"] .hero{padding-bottom:44px}
+[data-theme="c"] .hero::before{content:"";position:absolute;right:-90px;top:-40px;width:300px;height:320px;background:url(../assets/logo-mark-white.png) center/contain no-repeat;opacity:.05}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-1px;padding:22px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+[data-theme="a"] .stats{background:#fff}
+.stat{padding:14px;border-radius:12px;background:var(--bg)}
+[data-theme="b"] .stat{background:#fff;border:1px solid var(--line)}
+[data-theme="c"] .stat{background:#232D39;border:1px solid var(--line)}
+.num{font-size:26px;font-weight:800;line-height:1}
+.num small{font-size:15px;color:var(--accent)}
+.stat p{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.35}
+
+/* Services */
+.services{display:grid;gap:10px;margin-top:22px}
+.svc{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+[data-theme="a"] .svc{background:#fff}
+.svc .ic{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+[data-theme="a"] .svc .ic{background:#1E2631;color:var(--accent)}
+.svc h3{font-size:16px;font-weight:700;margin-bottom:2px}
+.svc p{font-size:14px;color:var(--muted);line-height:1.45}
+
+/* Steps */
+.dark{background:var(--dark-section);color:#fff}
+.dark .lead{color:#A3AEBB}
+.steps{margin-top:24px;display:grid;gap:0}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;position:relative;padding-bottom:22px}
+.step:not(:last-child)::after{content:"";position:absolute;left:21px;top:46px;bottom:4px;width:2px;background:rgba(160,172,186,.25)}
+.step .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 16px Montserrat,sans-serif;background:var(--accent);color:var(--accent-ink)}
+.step h3{font-size:16px;font-weight:700;margin:2px 0 4px}
+.step p{font-size:14px;color:#A3AEBB}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.gallery .photo{height:150px}
+.gallery .photo.wide{grid-column:span 2;height:200px}
+.ba{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
+.ba div:first-child{background:rgba(0,0,0,.25);border-right:3px solid #fff}
+.tag{position:absolute;top:10px;font:700 10px/1 Montserrat,sans-serif;letter-spacing:.1em;padding:6px 8px;border-radius:5px;background:#fff;color:#1E2631}
+.link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font:700 14.5px Montserrat,sans-serif;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:3px}
+
+/* Reviews */
+.rev-score{margin-top:22px;padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);display:flex;gap:16px;align-items:center}
+[data-theme="a"] .rev-score{background:#fff}
+.rev-score .big{font:800 46px/1 Montserrat,sans-serif}
+.rev-score .stars{color:#FFB400;font-size:18px;letter-spacing:2px}
+.rev-score p{font-size:13px;color:var(--muted)}
+.oferteo{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font:700 12px Montserrat,sans-serif;padding:5px 9px;border-radius:6px;background:var(--accent-soft);color:var(--ink)}
+.oferteo::before{content:"";width:8px;height:8px;border-radius:50%;background:#2DB37A}
+.reviews{display:flex;gap:12px;overflow:hidden;margin:14px -20px 0;padding:0 20px}
+.review{flex:0 0 84%;padding:18px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+[data-theme="a"] .review{background:#fff}
+.review .stars{color:#FFB400;font-size:14px;letter-spacing:1px}
+.review q{display:block;margin:8px 0 12px;font-size:14.5px;line-height:1.5;quotes:"„" "”"}
+.review .who{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.review .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 13px Montserrat,sans-serif;background:var(--accent-soft);color:var(--ink)}
+.btn-outline{margin-top:18px;border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+
+/* About */
+.about-list{list-style:none;margin-top:18px;display:grid;gap:10px}
+.about-list li{display:flex;gap:10px;font-size:15px}
+.about-list li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;margin-top:1px;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E2631' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
+[data-theme="b"] .about-list li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E")}
+.owner{display:flex;gap:14px;align-items:center;margin-top:22px;padding:16px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+[data-theme="a"] .owner{background:#fff}
+.owner .photo{width:64px;height:64px;border-radius:50%;flex:none}
+.owner b{font-family:Montserrat,sans-serif;display:block}
+.owner small{color:var(--muted);font-size:13px}
+
+/* Form */
+.form-card{margin-top:22px;padding:22px 18px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+[data-theme="a"] .form-card{background:#fff;box-shadow:0 20px 40px -24px rgba(30,38,49,.35)}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.field .in{height:50px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);display:flex;align-items:center;padding:0 14px;color:var(--muted);font-size:15px}
+[data-theme="b"] .field .in{background:#fff}
+.field .in.area{height:90px;align-items:flex-start;padding-top:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 13px;border-radius:999px;border:1.5px solid var(--line);font-size:13.5px;font-weight:500}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.consent{display:flex;gap:10px;font-size:12px;color:var(--muted);margin:6px 0 16px;line-height:1.4}
+.consent i{flex:none;width:20px;height:20px;border-radius:5px;border:1.5px solid var(--steel-400)}
+.form-note{text-align:center;font-size:12.5px;color:var(--muted);margin-top:12px}
+
+/* Footer */
+footer{background:#161C24;color:#C9D0D8;padding:40px 20px 30px;font-size:14px}
+footer .brand{color:#fff;margin-bottom:18px}
+footer .brand i{background-image:url(../assets/logo-mark-white.png)}
+footer .row{display:flex;gap:10px;align-items:center;margin:10px 0}
+footer .row svg{color:var(--accent)}
+footer .legal{margin-top:24px;padding-top:16px;border-top:1px solid #2D3743;font-size:12px;color:#7D8896}
+
+/* Sticky bottom bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(30,38,49,.96);backdrop-filter:blur(8px)}
+[data-theme="b"] .bar{background:rgba(255,255,255,.96);border-top:1px solid var(--line)}
+.bar .btn{height:48px;font-size:14.5px}
+.bar .btn-ghost{color:#fff}
+[data-theme="b"] .bar .btn-ghost{color:var(--ink);border-color:var(--line)}
+
+/* B — zdjęcie na górze, tekst pod nim */
+[data-theme="b"] .hero{padding-top:0}
+[data-theme="b"] .hero .wrap{display:flex;flex-direction:column}
+[data-theme="b"] .hero .photo{order:-1;margin:0 -20px 26px;height:230px;border-radius:0}
+[data-theme="b"] .hero h1{font-size:31px}
+/* C — pełnoekranowe zdjęcie w tle z ciemną nakładką */
+[data-theme="c"] .hero{min-height:600px;display:flex;align-items:flex-end;padding-top:150px}
+.hero-bg{display:none}
+[data-theme="c"] .hero .wrap .photo{display:none}
+[data-theme="c"] .hero-bg{display:block;margin:0;height:auto;position:absolute;inset:0;border-radius:0;z-index:0}
+[data-theme="c"] .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,38,49,.2) 0%,rgba(30,38,49,.8) 40%,#1E2631 75%)}
+[data-theme="c"] .hero-bg span{top:16px;left:auto;right:16px;bottom:auto;z-index:1}
+[data-theme="c"] .hero .wrap{position:relative;z-index:1}
+[data-theme="c"] .hero h1{font-size:36px;text-transform:none}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#"><i></i><span><b>PERFECT FIX</b><small>REMONT</small></span></a>
+  <div class="hdr-actions">
+    <a class="icon-btn call" href="#"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></a>
+    <a class="icon-btn" href="#"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="photo hero-bg"><span>Zdjęcie z realizacji klienta</span></div>
+  <div class="wrap">
+    <span class="eyebrow">Katowice i cały Śląsk</span>
+    <h1>Remonty mieszkań <em>pod klucz</em> — solidnie i&nbsp;w&nbsp;terminie</h1>
+    <p>Od projektu po sprzątanie po ekipie. Jedna firma, jeden kosztorys, pisemna umowa i gwarancja na wykonane prace.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#">Bezpłatna wycena
+        <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="#"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>+48 000 000 000</a>
+    </div>
+    <div class="rating-chip"><span class="stars">★★★★★</span><span><b>4,9/5</b> · 100+ opinii na Oferteo</span></div>
+    <div class="photo"><span>Zdjęcie z realizacji klienta</span></div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="num">10<small>+</small></div><p>lat doświadczenia</p></div>
+  <div class="stat"><div class="num">300<small>+</small></div><p>wykończonych mieszkań</p></div>
+  <div class="stat"><div class="num">24<small>h</small></div><p>odpowiedź na zapytanie</p></div>
+  <div class="stat"><div class="num">2<small> lata</small></div><p>gwarancji na prace</p></div>
+</div>
+
+<section id="uslugi">
+  <div class="wrap">
+    <span class="eyebrow">Zakres usług</span>
+    <h2>Czym się zajmujemy</h2>
+    <p class="lead">Kompleksowo albo etapami — dopasujemy zakres do Twojego mieszkania i budżetu.</p>
+    <div class="services">
+      <div class="svc"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg></div><div><h3>Remonty kompleksowe</h3><p>Mieszkania i domy pod klucz, z koordynacją wszystkich etapów.</p></div></div>
+      <div class="svc"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></div><div><h3>Łazienki i glazura</h3><p>Płytki, wielki format, zabudowy, hydroizolacja.</p></div></div>
+      <div class="svc"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h13v5H4zM17 6h3v6h-8v3M11 15h2v6h-2z"/></svg></div><div><h3>Gładzie i malowanie</h3><p>Równe ściany, sufity podwieszane, zabudowy z płyt G-K.</p></div></div>
+      <div class="svc"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-5M15 20v-5M9 12h6"/></svg></div><div><h3>Podłogi</h3><p>Panele, deska, wylewki i przygotowanie podłoża.</p></div></div>
+      <div class="svc"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div><h3>Elektryka i hydraulika</h3><p>Nowe instalacje, przeróbki, biały montaż.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <span class="eyebrow">Jak pracujemy</span>
+    <h2>Od telefonu do odbioru kluczy</h2>
+    <p class="lead">Jasne zasady od pierwszego dnia — bez niespodzianek w kosztorysie.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><h3>Zgłoszenie</h3><p>Wypełniasz formularz lub dzwonisz — oddzwaniamy w ciągu 24 h.</p></div></div>
+      <div class="step"><div class="n">2</div><div><h3>Bezpłatny pomiar i wycena</h3><p>Przyjeżdżamy na miejsce, doradzamy i przygotowujemy kosztorys.</p></div></div>
+      <div class="step"><div class="n">3</div><div><h3>Umowa i harmonogram</h3><p>Stała cena i terminy zapisane na papierze.</p></div></div>
+      <div class="step"><div class="n">4</div><div><h3>Realizacja i odbiór</h3><p>Regularne zdjęcia z postępu prac, odbiór i gwarancja.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--section-alt)">
+  <div class="wrap">
+    <span class="eyebrow">Realizacje</span>
+    <h2>Przed i po</h2>
+    <div class="gallery">
+      <div class="photo wide"><div class="ba"><div></div><div></div></div><b class="tag" style="left:10px">PRZED</b><b class="tag" style="right:10px">PO</b><span>Łazienka · Katowice, Ligota</span></div>
+      <div class="photo"><span>Salon</span></div>
+      <div class="photo"><span>Kuchnia</span></div>
+    </div>
+    <a class="link" href="#">Zobacz wszystkie realizacje →</a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Opinie klientów</span>
+    <h2>Zaufali nam</h2>
+    <div class="rev-score">
+      <div class="big">4,9</div>
+      <div><div class="stars">★★★★★</div><p>na podstawie 100+ opinii</p><span class="oferteo">Zweryfikowane na Oferteo</span></div>
+    </div>
+    <div class="reviews">
+      <div class="review"><div class="stars">★★★★★</div><q>Tu pojawi się prawdziwa opinia klienta skopiowana z profilu Oferteo — z imieniem i datą.</q><div class="who"><div class="av">A</div><span>Anna K. · remont łazienki</span></div></div>
+      <div class="review"><div class="stars">★★★★★</div><q>Druga opinia z Oferteo.</q><div class="who"><div class="av">M</div><span>Marek</span></div></div>
+    </div>
+    <a class="btn btn-outline" href="#">Wszystkie opinie na Oferteo ↗</a>
+  </div>
+</section>
+
+<section style="background:var(--section-alt)">
+  <div class="wrap">
+    <span class="eyebrow">O firmie</span>
+    <h2>Fachowcy, którym zostawisz klucze</h2>
+    <p class="lead">Krótko o firmie: kto za nią stoi, od kiedy działa i co ją wyróżnia. Tekst przygotujemy na podstawie odpowiedzi właściciela.</p>
+    <ul class="about-list">
+      <li>Pisemna umowa i stała cena</li>
+      <li>Własna, sprawdzona ekipa</li>
+      <li>Porządek na budowie i sprzątanie po pracach</li>
+      <li>Faktura VAT i gwarancja</li>
+    </ul>
+    <div class="owner"><div class="photo"></div><div><b>Imię Nazwisko</b><small>Właściciel · osobiście nadzoruje każdą budowę</small></div></div>
+  </div>
+</section>
+
+<section id="wycena">
+  <div class="wrap">
+    <span class="eyebrow">Bezpłatna wycena</span>
+    <h2>Opowiedz nam o swoim remoncie</h2>
+    <p class="lead">Oddzwonimy w ciągu 24 godzin i umówimy bezpłatny pomiar.</p>
+    <div class="form-card">
+      <div class="field"><label>Imię</label><div class="in">np. Anna</div></div>
+      <div class="field"><label>Telefon</label><div class="in">+48</div></div>
+      <div class="field"><label>Rodzaj prac</label>
+        <div class="chips"><span class="chip on">Remont całego mieszkania</span><span class="chip">Łazienka</span><span class="chip">Kuchnia</span><span class="chip">Malowanie</span><span class="chip">Inne</span></div></div>
+      <div class="field"><label>Miasto / dzielnica i metraż</label><div class="in">np. Katowice, 54 m²</div></div>
+      <div class="field"><label>Opis (opcjonalnie)</label><div class="in area">Co chcesz zmienić? Możesz dodać zdjęcia.</div></div>
+      <div class="consent"><i></i><span>Wyrażam zgodę na przetwarzanie danych osobowych w celu przygotowania wyceny.</span></div>
+      <a class="btn btn-primary" href="#">Wyślij zapytanie</a>
+      <p class="form-note">🔒 Nie wysyłamy spamu. Dane służą tylko do wyceny.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a class="brand" href="#"><i></i><span><b>PERFECT FIX</b><small>REMONT</small></span></a>
+  <div class="row"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>+48 000 000 000</div>
+  <div class="row"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg>kontakt@perfectfix.pl</div>
+  <div class="row"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Katowice i okolice (do 50 km)</div>
+  <div class="row"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Pon–Pt 8:00–18:00, Sob 9:00–14:00</div>
+  <div class="legal">Perfect Fix Remont · NIP 000-000-00-00 · Polityka prywatności</div>
+</footer>
+
+<div class="bar">
+  <a class="btn btn-ghost" href="#">Zadzwoń</a>
+  <a class="btn btn-primary" href="#">Bezpłatna wycena</a>
+</div>
+</body>
+</html>
