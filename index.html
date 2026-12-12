@@ -97,10 +97,10 @@
 <!-- TODO: realne liczby od właściciela -->
 <div class="stats">
   <div class="wrap stats__grid">
-    <div class="stat reveal"><div class="num">10<small>+</small></div><p>lat doświadczenia</p></div>
-    <div class="stat reveal"><div class="num">300<small>+</small></div><p>wykończonych mieszkań</p></div>
-    <div class="stat reveal"><div class="num">24<small>h</small></div><p>odpowiedź na zapytanie</p></div>
-    <div class="stat reveal"><div class="num">2<small> lata</small></div><p>gwarancji na prace</p></div>
+    <div class="stat reveal"><div class="num"><span data-count="10">10</span><small>+</small></div><p>lat doświadczenia</p></div>
+    <div class="stat reveal"><div class="num"><span data-count="300">300</span><small>+</small></div><p>wykończonych mieszkań</p></div>
+    <div class="stat reveal"><div class="num"><span data-count="24">24</span><small>h</small></div><p>odpowiedź na zapytanie</p></div>
+    <div class="stat reveal"><div class="num"><span data-count="2">2</span><small> lata</small></div><p>gwarancji na prace</p></div>
   </div>
 </div>
 
@@ -108,7 +108,7 @@
 <!-- TODO: lista usług do potwierdzenia z właścicielem -->
 <section class="section" id="uslugi">
   <div class="wrap">
-    <div class="section-head section-head--center">
+    <div class="section-head section-head--center reveal">
       <span class="eyebrow">Zakres usług</span>
       <h2>Czym się zajmujemy</h2>
       <p class="lead">Kompleksowo albo etapami — dopasujemy zakres do Twojego mieszkania i budżetu.</p>
@@ -127,7 +127,7 @@
 <!-- ================= JAK PRACUJEMY ================= -->
 <section class="section section--dark" id="jak-pracujemy">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">Jak pracujemy</span>
       <h2>Od telefonu do odbioru kluczy</h2>
       <p class="lead">Jasne zasady od pierwszego dnia — bez niespodzianek w kosztorysie.</p>
@@ -145,7 +145,7 @@
 <!-- TODO: podmienić placeholdery na zdjęcia (images/realizacje/...) -->
 <section class="section section--white" id="realizacje">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">Realizacje</span>
       <h2>Przed i po</h2>
       <p class="lead">Kilka ostatnich projektów z Katowic i okolic.</p>
@@ -176,7 +176,7 @@
 <!-- TODO: link do profilu Oferteo + prawdziwe opinie (za zgodą) -->
 <section class="section" id="opinie">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">Opinie klientów</span>
       <h2>Zaufali nam</h2>
       <p class="lead">Większość naszych opinii zbieramy na Oferteo — każdą wystawia klient po zakończonej usłudze.</p>
@@ -191,7 +191,7 @@
         </div>
         <a class="btn btn--outline btn--block reviews-cta" href="#" target="_blank" rel="noopener">Wszystkie opinie na Oferteo ↗</a>
       </div>
-      <ul class="reviews">
+      <ul class="reviews reveal">
         <li class="review"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>Tu pojawi się prawdziwa opinia klienta skopiowana z profilu Oferteo — z imieniem i rodzajem prac.</blockquote><div class="review__who"><div class="review__av">A</div><span>Anna K. · remont łazienki</span></div></li>
         <li class="review"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>Druga opinia z Oferteo.</blockquote><div class="review__who"><div class="review__av">M</div><span>Marek · remont mieszkania</span></div></li>
         <li class="review"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>Trzecia opinia z Oferteo.</blockquote><div class="review__who"><div class="review__av">K</div><span>Katarzyna · malowanie</span></div></li>
@@ -206,12 +206,12 @@
 <section class="section section--white" id="o-nas">
   <div class="wrap about">
     <div>
-      <div class="section-head">
+      <div class="section-head reveal">
         <span class="eyebrow">O firmie</span>
         <h2>Fachowcy, którym zostawisz klucze</h2>
         <p class="lead">Krótko o firmie: kto za nią stoi, od kiedy działa i co ją wyróżnia. Tekst przygotujemy na podstawie odpowiedzi właściciela.</p>
       </div>
-      <ul class="checklist">
+      <ul class="checklist reveal">
         <li>Pisemna umowa i ustalona cena</li>
         <li>Własna, sprawdzona ekipa</li>
         <li>Porządek na budowie i sprzątanie po pracach</li>
@@ -219,7 +219,7 @@
       </ul>
       <div class="owner"><div class="photo"></div><div><b>Imię Nazwisko</b><small>Właściciel · osobiście nadzoruje każdą budowę</small></div></div>
     </div>
-    <div class="about__media">
+    <div class="about__media reveal">
       <figure class="photo"><figcaption>Zdjęcie właściciela lub ekipy</figcaption></figure>
     </div>
   </div>
@@ -229,7 +229,7 @@
 <section class="section" id="kontakt">
   <div class="wrap contact">
     <div class="contact__info">
-      <div class="section-head">
+      <div class="section-head reveal">
         <span class="eyebrow">Bezpłatna wycena</span>
         <h2>Opowiedz nam o swoim remoncie</h2>
         <p class="lead">Oddzwonimy w ciągu 24 godzin i umówimy bezpłatny pomiar.</p>
@@ -241,7 +241,7 @@
       </div>
     </div>
 
-    <form class="form-card" id="lead-form" novalidate>
+    <form class="form-card reveal" id="lead-form" novalidate>
       <div class="field">
         <label for="f-name">Imię <span class="req">*</span></label>
         <input class="input" id="f-name" name="imie" type="text" autocomplete="given-name" placeholder="np. Anna" required>

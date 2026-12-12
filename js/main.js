@@ -32,12 +32,65 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
   }
 
-  // ===== Animacja pojawiania się sekcji =====
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ===== Nagłówek: cień przy przewijaniu =====
+  const header = document.querySelector('.header');
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 10);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // ===== Dolny pasek (mobile): widoczny poza hero i formularzem =====
+  const bar = document.querySelector('.bar');
+  const heroCta = document.querySelector('.hero__cta');
+  const leadForm = document.getElementById('lead-form');
+  if (bar && heroCta && 'IntersectionObserver' in window) {
+    const state = { hero: true, form: false };
+    const update = () => bar.classList.toggle('is-visible', !state.hero && !state.form);
+    new IntersectionObserver(([en]) => { state.hero = en.isIntersecting; update(); }).observe(heroCta);
+    if (leadForm) new IntersectionObserver(([en]) => { state.form = en.isIntersecting; update(); }, { threshold: 0.15 }).observe(leadForm);
+  } else if (bar) {
+    bar.classList.add('is-visible');
+  }
+
+  // ===== Liczniki w statystykach =====
+  const counters = document.querySelectorAll('[data-count]');
+  const runCounter = (el) => {
+    const target = +el.dataset.count;
+    const dur = 1400;
+    const t0 = performance.now();
+    const tick = (t) => {
+      const k = Math.min(1, (t - t0) / dur);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    counters.forEach((el) => { el.textContent = '0'; });
+    const co = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { runCounter(en.target); co.unobserve(en.target); } });
+    }, { threshold: 0.6 });
+    counters.forEach((el) => co.observe(el));
+  }
+
+  // ===== Animacja pojawiania się sekcji (kaskadowo w obrębie grupy) =====
   const items = document.querySelectorAll('.reveal');
+  items.forEach((el) => {
+    const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
+    const i = sibs.indexOf(el);
+    if (i > 0) el.style.setProperty('--d', Math.min(i * 90, 450) + 'ms');
+  });
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
-        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+        if (en.isIntersecting) {
+          const el = en.target;
+          el.classList.add('is-in');
+          io.unobserve(el);
+          const delay = parseInt(el.style.getPropertyValue('--d') || 0, 10);
+          setTimeout(() => el.classList.add('is-done'), delay + 900);
+        }
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     items.forEach((el) => io.observe(el));
@@ -55,6 +108,31 @@ document.addEventListener('DOMContentLoaded', () => {
     el.addEventListener('pointermove', (e) => { if (dragging) fromEvent(e); });
     ['pointerup', 'pointercancel'].forEach((t) => el.addEventListener(t, () => { dragging = false; }));
     range.addEventListener('input', () => set(+range.value));
+
+    // Podpowiedź przy pierwszym wyświetleniu: suwak lekko „pokazuje”, że da się go przesuwać
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      let touched = false;
+      el.addEventListener('pointerdown', () => { touched = true; }, { once: true });
+      const hint = new IntersectionObserver(([en]) => {
+        if (!en.isIntersecting) return;
+        hint.disconnect();
+        const keys = [50, 72, 30, 50];
+        const seg = 650;
+        const t0 = performance.now() + 500;
+        const ease = (k) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+        const tick = (t) => {
+          if (touched) return;
+          const e = Math.max(0, t - t0);
+          const n = Math.floor(e / seg);
+          if (n >= keys.length - 1) { set(50); return; }
+          const k = ease((e % seg) / seg);
+          set(keys[n] + (keys[n + 1] - keys[n]) * k);
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }, { threshold: 0.6 });
+      hint.observe(el);
+    }
   });
 
   // ===== Podgląd zdjęć (galeria) =====
