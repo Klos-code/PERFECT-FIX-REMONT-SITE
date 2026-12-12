@@ -3,9 +3,9 @@
 // ===== Ustawienia formularza =====
 // Formularz wysyła zgłoszenia przez Formspree (https://formspree.io), zgłoszenia przychodzą na e-mail.
 // Po utworzeniu formularza w panelu Formspree adres wygląda tak: https://formspree.io/f/abcdwxyz
-// TODO: wpisać poniżej ID formularza (część po /f/, np. 'abcdwxyz').
+// ID formularza (część adresu po /f/).
 const FORM_CONFIG = {
-  formId: '',
+  formId: 'mnpvpkqy',
   subject: 'Nowe zapytanie ze strony — Perfect Fix Remont',
 };
 
