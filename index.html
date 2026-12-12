@@ -19,7 +19,7 @@
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 
-<!-- Dane firmy dla Google. TODO: uzupełnić telefon, adres, NIP, godziny po otrzymaniu danych -->
+<!-- Dane firmy dla Google -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -28,7 +28,10 @@
   "description": "Kompleksowe wykończenia i remonty mieszkań pod klucz w aglomeracji śląskiej.",
   "image": "assets/og-image.jpg",
   "foundingDate": "2024",
-  "areaServed": ["Katowice", "Sosnowiec", "Mysłowice", "Mikołów", "Ruda Śląska", "Dąbrowa Górnicza", "Bytom", "Siemianowice Śląskie", "Jaworzno", "Tychy", "Gliwice", "Zabrze"],
+  "telephone": "+48723592087",
+  "url": "https://www.perfectfix.pl/",
+  "sameAs": ["https://www.oferteo.pl/perfectfix-remont/firma/6498924"],
+  "areaServed": ["Katowice", "Sosnowiec", "Mysłowice", "Mikołów", "Ruda Śląska", "Chorzów", "Świętochłowice", "Dąbrowa Górnicza", "Będzin", "Czeladź", "Bytom", "Piekary Śląskie", "Siemianowice Śląskie", "Jaworzno", "Tychy", "Gliwice", "Zabrze"],
   "address": {"@type": "PostalAddress", "addressLocality": "Katowice", "addressCountry": "PL"}
 }
 </script>
@@ -51,10 +54,9 @@
       <a href="#o-nas">O nas</a>
     </nav>
     <div class="header__actions">
-      <!-- TODO: numer telefonu -->
-      <a class="header__phone" href="tel:+48000000000"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>+48 000 000 000</a>
+      <a class="header__phone" href="tel:+48723592087"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>+48 723 592 087</a>
       <a class="btn btn--primary header__cta" href="#kontakt">Bezpłatna wycena</a>
-      <a class="icon-btn icon-btn--accent" href="tel:+48000000000" aria-label="Zadzwoń"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></a>
+      <a class="icon-btn icon-btn--accent" href="tel:+48723592087" aria-label="Zadzwoń"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></a>
       <button class="icon-btn icon-btn--menu" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobile-menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -67,7 +69,7 @@
   <a href="#opinie">Opinie</a>
   <a href="#o-nas">O nas</a>
   <a class="btn btn--primary btn--block" href="#kontakt">Bezpłatna wycena</a>
-  <div class="mobile-menu__contact">+48 000 000 000 · Pon–Pt 8:00–18:00</div>
+  <div class="mobile-menu__contact">+48 723 592 087 · Katowice i aglomeracja śląska</div>
 </nav>
 
 <main id="main">
@@ -78,11 +80,11 @@
     <div class="hero__text">
       <span class="eyebrow">Katowice i aglomeracja śląska</span>
       <h1>Wykończenia mieszkań <em>pod klucz</em> — od projektu po odbiór</h1>
-      <p>Projekt, łazienki, podłogi, gładzie, elektryka i hydraulika. Jedna ekipa i jeden harmonogram — bez szukania kilku wykonawców.</p>
+      <p>Projekt, łazienki, podłogi, gładzie, elektryka i hydraulika. Jedna ekipa, umowa i 2 lata gwarancji — bez szukania kilku wykonawców.</p>
       <div class="hero__cta">
         <a class="btn btn--primary" href="#kontakt">Bezpłatna wycena
           <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn--ghost" href="tel:+48000000000"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>+48 000 000 000</a>
+        <a class="btn btn--ghost" href="tel:+48723592087"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>+48 723 592 087</a>
       </div>
       <!-- TODO: realna ocena i liczba opinii z Oferteo -->
       <a class="rating-chip" href="#opinie"><span class="stars" aria-hidden="true">★★★★★</span><span><b>4,9/5</b> · 10 opinii na Oferteo</span></a>
@@ -95,13 +97,12 @@
 </section>
 
 <!-- ================= LICZBY ================= -->
-<!-- TODO: dodać liczbę zrealizowanych projektów i okres gwarancji, gdy właściciel poda -->
 <div class="stats">
   <div class="wrap stats__grid">
-    <div class="stat reveal"><div class="num"><span data-count="2">2</span><small> lata</small></div><p>na rynku remontów</p></div>
-    <div class="stat reveal"><div class="num"><span data-count="12">12</span><small> miast</small></div><p>w zasięgu naszych ekip</p></div>
+    <div class="stat reveal"><div class="num"><span data-count="20">20</span><small> realizacji</small></div><p>kompleksowych i mniejszych remontów</p></div>
+    <div class="stat reveal"><div class="num"><span data-count="2">2</span><small> lata</small></div><p>gwarancji na wykonane prace</p></div>
     <div class="stat reveal"><div class="num">1–2<small> mies.</small></div><p>typowy czas wykończenia mieszkania</p></div>
-    <div class="stat reveal"><div class="num">1<small> ekipa</small></div><p>od projektu po odbiór kluczy</p></div>
+    <div class="stat reveal"><div class="num"><span data-count="2">2</span><small> lata</small></div><p>na rynku remontów</p></div>
   </div>
 </div>
 
@@ -114,13 +115,12 @@
       <p class="lead">Specjalizujemy się w większych realizacjach — zwykle od 1 do 2 miesięcy na obiekcie. Dzięki temu każda budowa ma pełną uwagę ekipy. Pojedyncze prace wykonujemy w ramach kompleksowego remontu.</p>
     </div>
     <div class="services">
-      <article class="svc reveal"><div class="svc__ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 21h18M4 21V8l8-5 8 5v13M9 21v-6h6v6M9 10h6"/></svg></div><div><h3>Projekt i wykończenie pod klucz</h3><p>Od projektu i doboru materiałów po odbiór gotowego mieszkania. Koordynujemy wszystkie etapy prac.</p><ul class="svc__tags"><li>Projekt</li><li>Pod klucz</li><li>Koordynacja</li></ul></div></article>
+      <article class="svc reveal"><div class="svc__ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 21h18M4 21V8l8-5 8 5v13M9 21v-6h6v6M9 10h6"/></svg></div><div><h3>Projekt i wykończenie pod klucz</h3><p>Projektant przygotowuje album z rysunkami, wizualizacjami i zestawieniem wykończeń. Z gotowym projektem remont idzie sprawniej, z mniejszą liczbą poprawek — oszczędzasz czas i pieniądze.</p><ul class="svc__tags"><li>Wizualizacje</li><li>Rysunki techniczne</li><li>Zestawienie wykończeń</li><li>Pod klucz</li></ul></div></article>
       <article class="svc reveal"><div class="svc__ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></div><div><h3>Remonty łazienek</h3><p>Kompleksowo — od przygotowania ścian po biały montaż. Płytki wielkoformatowe i precyzyjne detale.</p><ul class="svc__tags"><li>60×120 · 60×60 · 30×60</li><li>Fuga epoksydowa</li><li>Stelaże pod- i natynkowe</li><li>Wnęki</li><li>Biały montaż</li></ul></div></article>
       <article class="svc reveal"><div class="svc__ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 20h18M4 16h16M6 12h12M8 8h8"/></svg></div><div><h3>Podłogi</h3><p>Układanie paneli i wzorów — równo, ciasno i z dopracowanymi listwami.</p><ul class="svc__tags"><li>Panele laminowane</li><li>Panele winylowe</li><li>Jodełka</li></ul></div></article>
       <article class="svc reveal"><div class="svc__ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h13v5H4zM17 6h3v6h-8v3M11 15h2v6h-2z"/></svg></div><div><h3>Gładzie i malowanie</h3><p>Równe ściany i sufity przygotowane pod farbę — gładko, bez smug i fal.</p><ul class="svc__tags"><li>Gładzie</li><li>Malowanie</li></ul></div></article>
       <article class="svc reveal"><div class="svc__ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M3 6v4h18V6M7 10v8M17 10v8M3 18h18"/></svg></div><div><h3>Zabudowy z płyt G-K</h3><p>Sufity, nowe ściany i obudowy — szybki sposób na zmianę układu wnętrza.</p><ul class="svc__tags"><li>Sufity podwieszane</li><li>Ścianki działowe</li><li>Okładziny ścian</li></ul></div></article>
-      <!-- TODO: potwierdzić „elektryk z uprawnieniami” i dopisać do opisu -->
-      <article class="svc reveal"><div class="svc__ic"><svg class="i" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div><h3>Elektryka i hydraulika</h3><p>Nowe instalacje i przeróbki. Hydraulikę wykonujemy w systemie PEX.</p><ul class="svc__tags"><li>Instalacje elektryczne</li><li>System PEX</li><li>Przeróbki instalacji</li></ul></div></article>
+      <article class="svc reveal"><div class="svc__ic"><svg class="i" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div><h3>Elektryka i hydraulika</h3><p>Nowe instalacje i przeróbki. Elektrykę wykonuje elektryk z uprawnieniami, hydraulikę — w systemie PEX.</p><ul class="svc__tags"><li>Elektryk z uprawnieniami</li><li>System PEX</li><li>Przeróbki instalacji</li></ul></div></article>
     </div>
   </div>
 </section>
@@ -134,10 +134,10 @@
       <p class="lead">Jasne zasady od pierwszego dnia — bez niespodzianek w kosztorysie.</p>
     </div>
     <ol class="steps">
-      <li class="step reveal"><div class="step__n">1</div><div><h3>Zgłoszenie</h3><p>Wypełniasz formularz lub dzwonisz — oddzwaniamy w ciągu 24 h.</p></div></li>
+      <li class="step reveal"><div class="step__n">1</div><div><h3>Zgłoszenie</h3><p>Wypełniasz formularz lub dzwonisz — oddzwaniamy i umawiamy spotkanie.</p></div></li>
       <li class="step reveal"><div class="step__n">2</div><div><h3>Bezpłatny pomiar i wycena</h3><p>Przyjeżdżamy na miejsce, doradzamy i przygotowujemy kosztorys.</p></div></li>
       <li class="step reveal"><div class="step__n">3</div><div><h3>Umowa i harmonogram</h3><p>Cena i terminy zapisane w umowie.</p></div></li>
-      <li class="step reveal"><div class="step__n">4</div><div><h3>Realizacja i odbiór</h3><p>Zdjęcia z postępu prac, odbiór i gwarancja.</p></div></li>
+      <li class="step reveal"><div class="step__n">4</div><div><h3>Realizacja i odbiór</h3><p>Wspólny odbiór prac i 2 lata gwarancji.</p></div></li>
     </ol>
   </div>
 </section>
@@ -203,22 +203,22 @@
 </section>
 
 <!-- ================= O NAS ================= -->
-<!-- TODO: tekst o firmie i dane właściciela -->
+<!-- TODO: zdjęcie właściciela / ekipy -->
 <section class="section section--white" id="o-nas">
   <div class="wrap about">
     <div>
       <div class="section-head reveal">
         <span class="eyebrow">O firmie</span>
         <h2>Fachowcy, którym zostawisz klucze</h2>
-        <p class="lead">Krótko o firmie: kto za nią stoi, od kiedy działa i co ją wyróżnia. Tekst przygotujemy na podstawie odpowiedzi właściciela.</p>
+        <p class="lead">Perfect Fix Remont to ekipa z Katowic, która od 2 lat wykańcza mieszkania w aglomeracji śląskiej. Mamy za sobą około 20 realizacji — od łazienek po kompleksowe wykończenia pod klucz. Najchętniej pracujemy według projektu: wtedy wiadomo, co, z czego i za ile, zanim zaczniemy.</p>
       </div>
       <ul class="checklist reveal">
-        <li>Pisemna umowa i ustalona cena</li>
-        <li>Własna, sprawdzona ekipa</li>
-        <li>Porządek na budowie i sprzątanie po pracach</li>
-        <li>Faktura VAT i gwarancja</li>
+        <li>Umowa z ustalonym zakresem i terminem</li>
+        <li>2 lata gwarancji na wykonane prace</li>
+        <li>Elektryk z uprawnieniami</li>
+        <li>Projekt z wizualizacjami i zestawieniem wykończeń</li>
       </ul>
-      <div class="owner"><div class="photo"></div><div><b>Imię Nazwisko</b><small>Właściciel · osobiście nadzoruje każdą budowę</small></div></div>
+      <div class="owner"><div class="photo"></div><div><b>Aleksandr</b><small>Właściciel · +48 723 592 087</small></div></div>
     </div>
     <div class="about__media reveal">
       <figure class="photo"><figcaption>Zdjęcie właściciela lub ekipy</figcaption></figure>
@@ -227,16 +227,15 @@
 </section>
 
 <!-- ================= OBSZAR DZIAŁANIA ================= -->
-<!-- TODO: potwierdzić dodatkowe miasta (np. Chorzów, Świętochłowice, Czeladź, Będzin, Piekary Śląskie) -->
 <section class="section section--dark" id="obszar">
   <div class="wrap area">
     <div class="section-head reveal">
       <span class="eyebrow">Obszar działania</span>
       <h2>Pracujemy w całej aglomeracji śląskiej</h2>
-      <p class="lead">Bazujemy w Katowicach i realizujemy projekty w okolicznych miastach. Nie widzisz swojej miejscowości? Zapytaj — chętnie sprawdzimy.</p>
+      <p class="lead">Bazujemy w Katowicach i realizujemy projekty w okolicznych miastach. Wyjazdy poza Śląsk (np. Kraków, Warszawa) są możliwe — warunki ustalamy indywidualnie.</p>
     </div>
     <ul class="cities reveal">
-      <li class="is-main">Katowice</li><li>Sosnowiec</li><li>Mysłowice</li><li>Mikołów</li><li>Ruda Śląska</li><li>Dąbrowa Górnicza</li><li>Bytom</li><li>Siemianowice Śląskie</li><li>Jaworzno</li><li>Tychy</li><li>Gliwice</li><li>Zabrze</li>
+      <li class="is-main">Katowice</li><li>Sosnowiec</li><li>Mysłowice</li><li>Mikołów</li><li>Ruda Śląska</li><li>Chorzów</li><li>Świętochłowice</li><li>Dąbrowa Górnicza</li><li>Będzin</li><li>Czeladź</li><li>Bytom</li><li>Piekary Śląskie</li><li>Siemianowice Śląskie</li><li>Jaworzno</li><li>Tychy</li><li>Gliwice</li><li>Zabrze</li>
     </ul>
   </div>
 </section>
@@ -248,12 +247,12 @@
       <div class="section-head reveal">
         <span class="eyebrow">Bezpłatna wycena</span>
         <h2>Opowiedz nam o swoim remoncie</h2>
-        <p class="lead">Oddzwonimy w ciągu 24 godzin i umówimy bezpłatny pomiar.</p>
+        <p class="lead">Zostaw numer — oddzwonimy, omówimy zakres prac i umówimy spotkanie na miejscu.</p>
       </div>
       <div class="contact__list">
-        <a href="tel:+48000000000"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>+48 000 000 000</a>
-        <a href="mailto:kontakt@perfectfix.pl"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg>kontakt@perfectfix.pl</a>
-        <div><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Pon–Pt 8:00–18:00, Sob 9:00–14:00</div>
+        <a href="tel:+48723592087"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>+48 723 592 087</a>
+        <!-- TODO: e-mail i godziny pracy, gdy właściciel poda -->
+        <div><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Katowice i aglomeracja śląska</div>
       </div>
     </div>
 
@@ -301,7 +300,6 @@
 </main>
 
 <!-- ================= STOPKA ================= -->
-<!-- TODO: dane firmy (nazwa prawna, NIP, adres) -->
 <footer class="footer">
   <div class="wrap">
     <div class="footer__grid">
@@ -311,10 +309,8 @@
       </div>
       <div>
         <p class="footer__title">Kontakt</p>
-        <a class="footer__row" href="tel:+48000000000"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>+48 000 000 000</a>
-        <a class="footer__row" href="mailto:kontakt@perfectfix.pl"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg>kontakt@perfectfix.pl</a>
+        <a class="footer__row" href="tel:+48723592087"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>+48 723 592 087</a>
         <div class="footer__row"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Katowice i aglomeracja śląska</div>
-        <div class="footer__row"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Pon–Pt 8:00–18:00, Sob 9:00–14:00</div>
       </div>
       <div>
         <p class="footer__title">Na skróty</p>
@@ -329,7 +325,6 @@
     </div>
     <div class="footer__legal">
       <span>© <span id="year">2026</span> Perfect Fix Remont</span>
-      <span>NIP 000-000-00-00</span>
       <a href="polityka-prywatnosci.html">Polityka prywatności</a>
     </div>
   </div>
@@ -343,7 +338,7 @@
 </dialog>
 
 <div class="bar">
-  <a class="btn btn--ghost" href="tel:+48000000000">Zadzwoń</a>
+  <a class="btn btn--ghost" href="tel:+48723592087">Zadzwoń</a>
   <a class="btn btn--primary" href="#kontakt">Bezpłatna wycena</a>
 </div>
 

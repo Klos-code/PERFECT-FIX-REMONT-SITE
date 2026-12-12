@@ -301,8 +301,9 @@ textarea.input{height:110px;padding-top:13px;resize:vertical}
 .svc__tags li{font-size:12px;font-weight:600;padding:5px 9px;border-radius:6px;background:var(--bg);color:#3A4552;border:1px solid var(--line)}
 
 /* Obszar działania */
-.cities{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.cities li{display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;border:1px solid rgba(160,172,186,.3);font-weight:500;font-size:15px;background:rgba(255,255,255,.03)}
+.cities{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.cities li{display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;border:1px solid rgba(160,172,186,.3);font-weight:500;font-size:14px;background:rgba(255,255,255,.03)}
+@media (min-width:640px){.cities{gap:10px}.cities li{padding:11px 16px;font-size:15px}}
 .cities li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .cities li.is-main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
 .cities li.is-main::before{background:var(--accent-ink)}
