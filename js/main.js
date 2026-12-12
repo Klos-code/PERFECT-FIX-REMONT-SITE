@@ -168,8 +168,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (shots.length < 2) lb.querySelectorAll('.lightbox__prev,.lightbox__next').forEach((b) => b.hidden = true);
   }
 
-  // ===== Konwersja dla reklam Meta: kliknięcie w telefon / SMS =====
-  document.querySelectorAll('a[href^="tel:"], a[href^="sms:"]').forEach((a) => {
+  // ===== Konwersja dla reklam Meta: kliknięcie w telefon / WhatsApp / Telegram =====
+  document.querySelectorAll('a[href^="tel:"], a[href^="sms:"], a[href*="wa.me/"], a[href*="t.me/"]').forEach((a) => {
     a.addEventListener('click', () => {
       if (typeof window.fbq === 'function') window.fbq('track', 'Contact');
     });

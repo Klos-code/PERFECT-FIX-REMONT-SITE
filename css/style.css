@@ -324,7 +324,12 @@ textarea.input{height:110px;padding-top:13px;resize:vertical}
 .contact-card__prep .checklist{margin-top:12px;gap:9px}
 .contact-card__prep .checklist li{font-size:14px;color:#3A4552}
 .bar .btn svg{width:18px;height:18px}
-@media (min-width:640px){.contact-card__btns{grid-template-columns:1fr 1fr}}
+.contact-card__btns{grid-template-columns:minmax(0,1fr)}
+.contact-card__msg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.contact-card__msg .btn{padding:0 12px;gap:8px}
+.btn--wa svg{color:#25D366}
+.btn--tg svg{color:#229ED9}
+.btn--outline.btn--wa:hover,.btn--outline.btn--tg:hover{background:var(--bg);color:var(--ink)}
 @media (min-width:1000px){.contact .contact-card{margin-top:0;padding:40px}.contact-card__phone{font-size:38px}}
 
 /* =========================================================
