@@ -295,6 +295,22 @@ textarea.input{height:110px;padding-top:13px;resize:vertical}
 /* Komunikat formularza */
 .form-status.is-ok,.form-status.is-err{animation:fadeUp .5s var(--ease-out)}
 
+
+/* Tagi w kartach usług */
+.svc__tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.svc__tags li{font-size:12px;font-weight:600;padding:5px 9px;border-radius:6px;background:var(--bg);color:#3A4552;border:1px solid var(--line)}
+
+/* Obszar działania */
+.cities{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.cities li{display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;border:1px solid rgba(160,172,186,.3);font-weight:500;font-size:15px;background:rgba(255,255,255,.03)}
+.cities li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.cities li.is-main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.cities li.is-main::before{background:var(--accent-ink)}
+@media (min-width:1000px){
+  .area{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+  .cities{margin-top:0}
+}
+
 /* =========================================================
    Tablet
    ========================================================= */
