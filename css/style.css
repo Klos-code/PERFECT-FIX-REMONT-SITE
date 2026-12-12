@@ -312,6 +312,21 @@ textarea.input{height:110px;padding-top:13px;resize:vertical}
   .cities{margin-top:0}
 }
 
+
+/* Karta kontaktowa (zamiast formularza) */
+.contact-card{margin-top:26px;padding:26px 20px;border-radius:var(--radius-lg);background:var(--surface);border:1px solid var(--line);box-shadow:0 20px 40px -24px rgba(30,38,49,.35);text-align:center}
+.contact-card__label{font:600 12px/1 var(--font-head);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.contact-card__phone{display:block;margin:12px 0 4px;font:800 30px/1.1 var(--font-head);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.contact-card__who{color:var(--muted);font-size:14px}
+.contact-card__btns{display:grid;gap:10px;margin-top:22px}
+.contact-card__prep{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);text-align:left}
+.contact-card__prep>p{font-weight:600;font-size:14px}
+.contact-card__prep .checklist{margin-top:12px;gap:9px}
+.contact-card__prep .checklist li{font-size:14px;color:#3A4552}
+.bar .btn svg{width:18px;height:18px}
+@media (min-width:640px){.contact-card__btns{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.contact .contact-card{margin-top:0;padding:40px}.contact-card__phone{font-size:38px}}
+
 /* =========================================================
    Tablet
    ========================================================= */

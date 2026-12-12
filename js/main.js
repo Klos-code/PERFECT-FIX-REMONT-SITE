@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ===== Dolny pasek (mobile): widoczny poza hero i formularzem =====
   const bar = document.querySelector('.bar');
   const heroCta = document.querySelector('.hero__cta');
-  const leadForm = document.getElementById('lead-form');
+  const leadForm = document.getElementById('lead-form') || document.querySelector('.contact-card');
   if (bar && heroCta && 'IntersectionObserver' in window) {
     const state = { hero: true, form: false };
     const update = () => bar.classList.toggle('is-visible', !state.hero && !state.form);
@@ -168,7 +168,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (shots.length < 2) lb.querySelectorAll('.lightbox__prev,.lightbox__next').forEach((b) => b.hidden = true);
   }
 
-  // ===== Formularz =====
+  // ===== Konwersja dla reklam Meta: kliknięcie w telefon / SMS =====
+  document.querySelectorAll('a[href^="tel:"], a[href^="sms:"]').forEach((a) => {
+    a.addEventListener('click', () => {
+      if (typeof window.fbq === 'function') window.fbq('track', 'Contact');
+    });
+  });
+
+  // ===== Formularz (obecnie wyłączony w HTML) =====
   const form = document.getElementById('lead-form');
   if (!form) return;
   const status = form.querySelector('.form-status');

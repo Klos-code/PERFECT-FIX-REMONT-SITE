@@ -240,14 +240,15 @@
   </div>
 </section>
 
-<!-- ================= KONTAKT / FORMULARZ ================= -->
+<!-- ================= KONTAKT ================= -->
+<!-- Formularz zgłoszeń wyłączony do czasu założenia firmy (kod formularza: commit 38091d2 w historii git). -->
 <section class="section" id="kontakt">
   <div class="wrap contact">
     <div class="contact__info">
       <div class="section-head reveal">
         <span class="eyebrow">Bezpłatna wycena</span>
-        <h2>Opowiedz nam o swoim remoncie</h2>
-        <p class="lead">Zostaw numer — oddzwonimy, omówimy zakres prac i umówimy spotkanie na miejscu.</p>
+        <h2>Zadzwoń — omówimy Twój remont</h2>
+        <p class="lead">Krótka rozmowa wystarczy, żeby ocenić zakres prac. Potem umówimy spotkanie na miejscu i przygotujemy wycenę.</p>
       </div>
       <div class="contact__list">
         <a href="tel:+48723592087"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>+48 723 592 087</a>
@@ -256,44 +257,24 @@
       </div>
     </div>
 
-    <form class="form-card reveal" id="lead-form" novalidate>
-      <div class="field">
-        <label for="f-name">Imię <span class="req">*</span></label>
-        <input class="input" id="f-name" name="imie" type="text" autocomplete="given-name" placeholder="np. Anna" required>
-        <p class="field__err">Podaj swoje imię.</p>
+    <div class="contact-card reveal">
+      <p class="contact-card__label">Zadzwoń lub napisz SMS</p>
+      <a class="contact-card__phone" href="tel:+48723592087">+48 723 592 087</a>
+      <p class="contact-card__who">Aleksandr · właściciel</p>
+      <div class="contact-card__btns">
+        <a class="btn btn--primary btn--block" href="tel:+48723592087"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>Zadzwoń</a>
+        <a class="btn btn--outline btn--block" href="sms:+48723592087"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Napisz SMS</a>
       </div>
-      <div class="field">
-        <label for="f-phone">Telefon <span class="req">*</span></label>
-        <input class="input" id="f-phone" name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="+48 ___ ___ ___" required>
-        <p class="field__err">Podaj poprawny numer telefonu.</p>
+      <div class="contact-card__prep">
+        <p>Przygotuj do rozmowy:</p>
+        <ul class="checklist">
+          <li>Miasto i metraż mieszkania</li>
+          <li>Obecny stan (deweloperski czy do remontu)</li>
+          <li>Zakres prac i planowany termin</li>
+          <li>Zdjęcia lub rzut mieszkania, jeśli masz</li>
+        </ul>
       </div>
-      <fieldset class="field">
-        <legend>Rodzaj prac</legend>
-        <div class="chips">
-          <label class="chip"><input type="radio" name="rodzaj" value="Wykończenie pod klucz" checked><span>Wykończenie pod klucz</span></label>
-          <label class="chip"><input type="radio" name="rodzaj" value="Remont mieszkania"><span>Remont mieszkania</span></label>
-          <label class="chip"><input type="radio" name="rodzaj" value="Łazienka"><span>Łazienka</span></label>
-          <label class="chip"><input type="radio" name="rodzaj" value="Projekt + realizacja"><span>Projekt + realizacja</span></label>
-          <label class="chip"><input type="radio" name="rodzaj" value="Inne"><span>Inne</span></label>
-        </div>
-      </fieldset>
-      <div class="field">
-        <label for="f-place">Miasto / dzielnica i metraż</label>
-        <input class="input" id="f-place" name="miejsce" type="text" placeholder="np. Sosnowiec, 54 m²">
-      </div>
-      <div class="field">
-        <label for="f-msg">Opis (opcjonalnie)</label>
-        <textarea class="input" id="f-msg" name="opis" placeholder="Stan mieszkania, zakres prac, planowany termin rozpoczęcia"></textarea>
-      </div>
-      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="field consent">
-        <input type="checkbox" name="zgoda" required>
-        <span>Wyrażam zgodę na przetwarzanie moich danych w celu przygotowania wyceny. Więcej w <a href="polityka-prywatnosci.html">polityce prywatności</a>. <span class="req">*</span></span>
-      </label>
-      <button class="btn btn--primary btn--block" type="submit">Wyślij zapytanie</button>
-      <p class="form-note">Nie wysyłamy spamu. Dane służą tylko do przygotowania wyceny.</p>
-      <div class="form-status" role="status" aria-live="polite"></div>
-    </form>
+    </div>
   </div>
 </section>
 
@@ -325,7 +306,6 @@
     </div>
     <div class="footer__legal">
       <span>© <span id="year">2026</span> Perfect Fix Remont</span>
-      <a href="polityka-prywatnosci.html">Polityka prywatności</a>
     </div>
   </div>
 </footer>
@@ -338,8 +318,8 @@
 </dialog>
 
 <div class="bar">
-  <a class="btn btn--ghost" href="tel:+48723592087">Zadzwoń</a>
-  <a class="btn btn--primary" href="#kontakt">Bezpłatna wycena</a>
+  <a class="btn btn--ghost" href="sms:+48723592087"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>SMS</a>
+  <a class="btn btn--primary" href="tel:+48723592087"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>Zadzwoń</a>
 </div>
 
 <script src="js/main.js" defer></script>
