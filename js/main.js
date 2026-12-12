@@ -1,12 +1,11 @@
 /* Perfect Fix Remont — skrypty strony */
 
 // ===== Ustawienia formularza =====
-// Formularz wysyła zgłoszenia przez Web3Forms (https://web3forms.com, darmowe do 250 zgłoszeń/mies.).
-// Klucz generuje się na e-mail właściciela, zgłoszenia przychodzą na ten e-mail.
-// TODO: wkleić access key po rejestracji.
+// Formularz wysyła zgłoszenia przez Formspree (https://formspree.io), zgłoszenia przychodzą na e-mail.
+// Po utworzeniu formularza w panelu Formspree adres wygląda tak: https://formspree.io/f/abcdwxyz
+// TODO: wpisać poniżej ID formularza (część po /f/, np. 'abcdwxyz').
 const FORM_CONFIG = {
-  endpoint: 'https://api.web3forms.com/submit',
-  accessKey: '',
+  formId: '',
   subject: 'Nowe zapytanie ze strony — Perfect Fix Remont',
 };
 
@@ -208,32 +207,36 @@ document.addEventListener('DOMContentLoaded', () => {
       first?.focus();
       return;
     }
-    if (form.botcheck.value) return; // pułapka na boty
+    if (form._gotcha.value) return; // pułapka na boty
 
-    if (!FORM_CONFIG.accessKey) {
+    if (!FORM_CONFIG.formId) {
       showStatus('err', 'Formularz nie jest jeszcze podłączony. Prosimy o kontakt telefoniczny.');
       return;
     }
 
-    const data = Object.fromEntries(new FormData(form));
-    delete data.botcheck;
+    // Czytelne nazwy pól w e-mailu z Formspree
+    const fd = new FormData(form);
+    const payload = {
+      'Imię': fd.get('imie'),
+      'Telefon': fd.get('telefon'),
+      'Rodzaj prac': fd.get('rodzaj'),
+      'Miejsce i metraż': fd.get('miejsce') || '—',
+      'Opis': fd.get('opis') || '—',
+      'Zgoda RODO': fd.get('zgoda') ? 'tak' : 'nie',
+      _subject: FORM_CONFIG.subject,
+    };
     submit.disabled = true;
     const label = submit.textContent;
     submit.textContent = 'Wysyłanie…';
 
     try {
-      const res = await fetch(FORM_CONFIG.endpoint, {
+      const res = await fetch('https://formspree.io/f/' + encodeURIComponent(FORM_CONFIG.formId), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: FORM_CONFIG.accessKey,
-          subject: FORM_CONFIG.subject,
-          from_name: 'Strona Perfect Fix Remont',
-          ...data,
-        }),
+        body: JSON.stringify(payload),
       });
       const json = await res.json().catch(() => ({}));
-      if (!res.ok || json.success === false) throw new Error(json.message || res.status);
+      if (!res.ok || json.ok === false) throw new Error((json.errors && json.errors.map((x) => x.message).join(', ')) || res.status);
 
       form.reset();
       showStatus('ok', 'Dziękujemy! Zapytanie zostało wysłane — oddzwonimy najszybciej, jak to możliwe.');
