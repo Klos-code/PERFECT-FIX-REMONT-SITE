@@ -45,6 +45,52 @@ document.addEventListener('DOMContentLoaded', () => {
     items.forEach((el) => el.classList.add('is-in'));
   }
 
+  // ===== Suwak przed/po =====
+  document.querySelectorAll('.ba-slider').forEach((el) => {
+    const range = el.querySelector('.ba-range');
+    const set = (v) => { const p = Math.max(0, Math.min(100, v)); el.style.setProperty('--pos', p + '%'); range.value = p; };
+    const fromEvent = (e) => { const r = el.getBoundingClientRect(); set(((e.clientX - r.left) / r.width) * 100); };
+    let dragging = false;
+    el.addEventListener('pointerdown', (e) => { dragging = true; el.setPointerCapture(e.pointerId); fromEvent(e); });
+    el.addEventListener('pointermove', (e) => { if (dragging) fromEvent(e); });
+    ['pointerup', 'pointercancel'].forEach((t) => el.addEventListener(t, () => { dragging = false; }));
+    range.addEventListener('input', () => set(+range.value));
+  });
+
+  // ===== Podgląd zdjęć (galeria) =====
+  const lb = document.getElementById('lightbox');
+  const shots = [...document.querySelectorAll('.gallery .photo:not(.ba-slider) img')];
+  if (lb && shots.length && typeof lb.showModal === 'function') {
+    const img = lb.querySelector('img');
+    const cap = lb.querySelector('figcaption');
+    let idx = 0;
+    const show = (i) => {
+      idx = (i + shots.length) % shots.length;
+      const s = shots[idx];
+      img.src = s.dataset.full || s.currentSrc || s.src;
+      img.alt = s.alt;
+      cap.textContent = s.closest('figure').querySelector('figcaption')?.textContent || s.alt;
+    };
+    shots.forEach((s, i) => s.closest('figure').addEventListener('click', () => { show(i); lb.showModal(); }));
+    lb.querySelector('.lightbox__close').addEventListener('click', () => lb.close());
+    lb.querySelector('.lightbox__prev').addEventListener('click', () => show(idx - 1));
+    lb.querySelector('.lightbox__next').addEventListener('click', () => show(idx + 1));
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+    lb.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(idx - 1);
+      if (e.key === 'ArrowRight') show(idx + 1);
+    });
+    let x0 = null;
+    lb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+    if (shots.length < 2) lb.querySelectorAll('.lightbox__prev,.lightbox__next').forEach((b) => b.hidden = true);
+  }
+
   // ===== Formularz =====
   const form = document.getElementById('lead-form');
   if (!form) return;

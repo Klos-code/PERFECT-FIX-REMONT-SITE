@@ -151,7 +151,19 @@
       <p class="lead">Kilka ostatnich projektów z Katowic i okolic.</p>
     </div>
     <div class="gallery">
-      <figure class="photo photo--wide reveal"><div class="ba"><div></div><div></div></div><b class="tag tag--l">PRZED</b><b class="tag tag--r">PO</b><figcaption>Łazienka · Katowice</figcaption></figure>
+      <!-- Porównanie przed/po: wstawić dwa zdjęcia z tego samego ujęcia, np.
+           <img src="images/realizacje/lazienka-po.jpg" alt="Łazienka po remoncie"> w .ba-after
+           <img src="images/realizacje/lazienka-przed.jpg" alt="Łazienka przed remontem"> w .ba-before -->
+      <figure class="photo photo--wide ba-slider reveal">
+        <div class="ba-layer ba-after"></div>
+        <div class="ba-layer ba-before"></div>
+        <span class="ba-line" aria-hidden="true"><span class="ba-knob"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></span>
+        <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Porównanie: przesuń, aby zobaczyć stan przed i po remoncie">
+        <b class="tag tag--l">PRZED</b><b class="tag tag--r">PO</b>
+        <figcaption>Łazienka · Katowice</figcaption>
+      </figure>
+      <!-- Zwykłe zdjęcia: <figure class="photo reveal"><img src="images/realizacje/salon.jpg" alt="Salon po remoncie" loading="lazy"><figcaption>Salon</figcaption></figure>
+           Kliknięcie w zdjęcie otwiera je na pełnym ekranie. -->
       <figure class="photo reveal"><figcaption>Salon</figcaption></figure>
       <figure class="photo reveal"><figcaption>Kuchnia</figcaption></figure>
       <figure class="photo reveal"><figcaption>Sypialnia</figcaption></figure>
@@ -305,6 +317,13 @@
     </div>
   </div>
 </footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Podgląd zdjęcia">
+  <button class="lightbox__btn lightbox__close" type="button" aria-label="Zamknij"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lightbox__btn lightbox__prev" type="button" aria-label="Poprzednie zdjęcie"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lightbox__btn lightbox__next" type="button" aria-label="Następne zdjęcie"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+</dialog>
 
 <div class="bar">
   <a class="btn btn--ghost" href="tel:+48000000000">Zadzwoń</a>
