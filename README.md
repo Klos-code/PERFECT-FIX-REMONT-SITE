@@ -53,4 +53,7 @@ design/                    — первые макеты (3 варианта) и
 
 ## Публикация
 
-Сайт статический, поэтому подойдёт любой хостинг: Netlify, Vercel, Cloudflare Pages (бесплатно) или польский хостинг вместе с доменом `.pl`.
+Сайт на **GitHub Pages**, домен **www.perfectfix.pl** (куплен в home.pl).
+- Workflow `.github/workflows/pages.yml` при каждом пуше в ветку `claude/gracious-carson-uruxb1` собирает только файлы сайта (без `design/`, README, исходников) и публикует их.
+- В GitHub: Settings → Pages → Source: **GitHub Actions**, Custom domain: `www.perfectfix.pl`, Enforce HTTPS.
+- DNS в home.pl: 4 записи A для `perfectfix.pl` → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153; CNAME `www` → `klos-code.github.io`.

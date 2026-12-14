@@ -1,0 +1,41 @@
+# Publikacja strony na GitHub Pages przy każdym pushu.
+# Na stronę trafiają tylko pliki strony (bez folderu design/, README itp.).
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [claude/gracious-carson-uruxb1]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Zbierz pliki strony
+        run: |
+          mkdir -p _site/assets
+          cp index.html polityka-prywatnosci.html robots.txt sitemap.xml _site/
+          cp -r css js fonts images _site/
+          cp assets/logo-mark-white.png assets/favicon.png assets/apple-touch-icon.png assets/og-image.jpg _site/assets/
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
