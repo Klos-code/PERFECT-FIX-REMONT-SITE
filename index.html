@@ -76,18 +76,40 @@
 
 <!-- ================= HERO ================= -->
 <section class="hero" id="top">
+  <div class="hero__plan" aria-hidden="true">
+    <svg viewBox="0 0 640 460" fill="none">
+      <g class="plan-walls">
+        <path pathLength="1" d="M20 20H620V400H20Z"/>
+        <path pathLength="1" d="M280 20V190M280 260V400"/>
+        <path pathLength="1" d="M20 230H170M230 230H280"/>
+        <path pathLength="1" d="M450 20V130M450 200V400"/>
+        <path pathLength="1" d="M450 290H620"/>
+      </g>
+      <g class="plan-thin">
+        <path pathLength="1" d="M280 190A70 70 0 0 1 350 260M280 190H350"/>
+        <path pathLength="1" d="M170 230A60 60 0 0 0 230 290M170 230V290"/>
+        <path pathLength="1" d="M450 130A70 70 0 0 1 520 200M450 130H520"/>
+        <path pathLength="1" d="M80 16V24M80 20H200M200 16V24M520 396V404M520 400H600M600 396V404"/>
+        <path pathLength="1" d="M20 430H620M20 422V438M280 422V438M450 422V438M620 422V438"/>
+        <path pathLength="1" d="M40 250H150V380H40ZM330 300H420V380H330Z"/>
+      </g>
+      <g class="plan-text">
+        <text x="150" y="452">4,20 m</text><text x="365" y="452">2,80 m</text><text x="535" y="452">2,80 m</text>
+        <text x="120" y="130">SALON</text><text x="345" y="110">KUCHNIA</text><text x="500" y="80">ŁAZIENKA</text>
+      </g>
+    </svg>
+  </div>
   <div class="wrap hero__grid">
     <div class="hero__text">
       <span class="eyebrow">Katowice i aglomeracja śląska</span>
-      <h1>Wykończenia mieszkań i domów <em>pod klucz</em></h1>
-      <p>Od projektu po odbiór: łazienki, podłogi, gładzie, elektryka i hydraulika. Jedna ekipa, umowa i 2 lata gwarancji — bez szukania kilku wykonawców.</p>
+      <h1><span class="ln"><span>Wykańczamy</span></span> <span class="ln"><span>mieszkania i domy</span></span> <span class="ln"><span><em>pod klucz</em></span></span></h1>
+      <p>Prowadzimy remont od projektu do odbioru kluczy: łazienki, podłogi, gładzie, elektryka i hydraulika. Jedna ekipa, jedna umowa i 2 lata gwarancji.</p>
       <div class="hero__cta">
         <a class="btn btn--primary" href="#kontakt">Bezpłatna wycena
           <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn--ghost" href="tel:+48723592087"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>+48 723 592 087</a>
       </div>
-      <!-- TODO: realna ocena i liczba opinii z Oferteo -->
-      <a class="rating-chip" href="#opinie"><span class="stars" aria-hidden="true">★★★★★</span><span><b>4,9/5</b> · 10 opinii na Oferteo</span></a>
+      <a class="rating-chip" href="#opinie"><span class="stars" aria-hidden="true">★★★★★</span><span><b>5,0/5</b> · 10 opinii na Oferteo</span></a>
     </div>
     <div class="hero__media">
       <!-- TODO: najlepsze zdjęcie z realizacji (np. images/hero.jpg) -->
@@ -175,7 +197,7 @@
 </section>
 
 <!-- ================= OPINIE ================= -->
-<!-- Opinie skopiowane z profilu Oferteo (6 z 10). TODO: potwierdzić średnią ocenę -->
+<!-- Opinie skopiowane z profilu Oferteo (6 z 10, wszystkie 10 na 5 gwiazdek) -->
 <section class="section" id="opinie">
   <div class="wrap">
     <div class="section-head reveal">
@@ -185,15 +207,15 @@
     </div>
     <div class="reviews-grid">
       <div class="rev-score reveal">
-        <div class="rev-score__big">4,9</div>
+        <div class="rev-score__big">5,0</div>
         <div>
-          <div class="stars" aria-label="Ocena 4,9 na 5">★★★★★</div>
+          <div class="stars" aria-label="Ocena 5,0 na 5">★★★★★</div>
           <p>na podstawie 10 opinii</p>
           <span class="badge">Opinie na Oferteo</span>
         </div>
         <a class="btn btn--outline btn--block reviews-cta" href="https://www.oferteo.pl/perfectfix-remont/firma/6498924" target="_blank" rel="noopener">Wszystkie opinie na Oferteo ↗</a>
       </div>
-      <ul class="reviews reveal">
+      <ul class="reviews reveal stagger">
         <li class="review"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>Współpracowaliśmy z tą firmą i mogę powiedzieć, że są to prawdziwi profesjonaliści w swojej dziedzinie. Znajdują oryginalne rozwiązanie problemu, są terminowi, atmosfera jest bardzo miła. Gorąco polecam 👍</blockquote><div class="review__who"><div class="review__av">Y</div><span><b>Y.K.</b> · opinia potwierdzona</span></div></li>
         <li class="review"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>Panowie wykonali tynkowanie wewnętrzne garażu. Dobry kontakt, praca wykonana szybko, sprawnie i tak jak oczekiwaliśmy. Polecam!</blockquote><div class="review__who"><div class="review__av">R</div><span><b>R.</b> · tynkowanie garażu</span></div></li>
         <li class="review"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>Profesjonalna robota poprzedzona szczegółową wyceną. Panowie konkretni, a przy tym elastyczni.</blockquote><div class="review__who"><div class="review__av">J</div><span><b>J.</b> · opinia potwierdzona</span></div></li>
@@ -214,7 +236,7 @@
         <h2>Fachowcy, którym zostawisz klucze</h2>
         <p class="lead">Perfect Fix Remont to ekipa z Katowic, która od 2 lat wykańcza mieszkania i domy w aglomeracji śląskiej. Mamy za sobą około 20 realizacji — od łazienek po kompleksowe wykończenia pod klucz. Najchętniej pracujemy według projektu: wtedy wiadomo, co, z czego i za ile, zanim zaczniemy.</p>
       </div>
-      <ul class="checklist reveal">
+      <ul class="checklist reveal stagger">
         <li>Umowa z ustalonym zakresem i terminem</li>
         <li>2 lata gwarancji na wykonane prace</li>
         <li>Elektryk z uprawnieniami</li>
@@ -237,7 +259,7 @@
       <h2>Pracujemy w całej aglomeracji śląskiej</h2>
       <p class="lead">Bazujemy w Katowicach i realizujemy projekty w okolicznych miastach. Wyjazdy poza Śląsk (np. Kraków, Warszawa) są możliwe — warunki ustalamy indywidualnie.</p>
     </div>
-    <ul class="cities reveal">
+    <ul class="cities reveal stagger">
       <li class="is-main">Katowice</li><li>Sosnowiec</li><li>Mysłowice</li><li>Mikołów</li><li>Ruda Śląska</li><li>Chorzów</li><li>Świętochłowice</li><li>Dąbrowa Górnicza</li><li>Będzin</li><li>Czeladź</li><li>Bytom</li><li>Piekary Śląskie</li><li>Siemianowice Śląskie</li><li>Jaworzno</li><li>Tychy</li><li>Gliwice</li><li>Zabrze</li>
     </ul>
   </div>

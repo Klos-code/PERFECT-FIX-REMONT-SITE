@@ -73,6 +73,30 @@ document.addEventListener('DOMContentLoaded', () => {
     counters.forEach((el) => co.observe(el));
   }
 
+  // ===== Dodatkowe animacje: kolejność elementów list, rysowanie ikon, tło hero =====
+  document.querySelectorAll('.stagger').forEach((list) => {
+    [...list.children].forEach((li, i) => li.style.setProperty('--i', Math.min(i, 16)));
+  });
+  if (!reduceMotion) {
+    document.querySelectorAll('.svc').forEach((card) => {
+      card.querySelectorAll('.svc__ic path').forEach((p) => p.setAttribute('pathLength', '1'));
+      card.classList.add('draw');
+    });
+    const plan = document.querySelector('.hero__plan');
+    if (plan) {
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const y = Math.min(window.scrollY, 900);
+          plan.style.setProperty('--py', (y * 0.18).toFixed(1) + 'px');
+          ticking = false;
+        });
+      }, { passive: true });
+    }
+  }
+
   // ===== Animacja pojawiania się sekcji (kaskadowo w obrębie grupy) =====
   const items = document.querySelectorAll('.reveal');
   items.forEach((el) => {
