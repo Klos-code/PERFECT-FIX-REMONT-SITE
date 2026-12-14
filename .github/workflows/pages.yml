@@ -28,7 +28,7 @@ jobs:
       - name: Zbierz pliki strony
         run: |
           mkdir -p _site/assets
-          cp index.html polityka-prywatnosci.html robots.txt sitemap.xml _site/
+          cp index.html robots.txt sitemap.xml _site/
           cp -r css js fonts images _site/
           cp assets/logo-mark-white.png assets/favicon.png assets/apple-touch-icon.png assets/og-image.jpg _site/assets/
           touch _site/.nojekyll

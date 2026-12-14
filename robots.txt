@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /polityka-prywatnosci.html
 
 Sitemap: https://www.perfectfix.pl/sitemap.xml
