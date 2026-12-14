@@ -176,7 +176,7 @@ body.menu-open{overflow:hidden}
 .checklist li{display:flex;gap:10px;font-size:15px}
 .checklist li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;margin-top:1px;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E2631' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
 .owner{display:flex;gap:14px;align-items:center;margin-top:24px;padding:16px;border-radius:var(--radius);background:var(--bg);border:1px solid var(--line)}
-.owner .photo{width:64px;height:64px;border-radius:50%;flex:none}
+.owner__img{width:64px;height:64px;border-radius:50%;flex:none;object-fit:cover}
 .owner b{font-family:var(--font-head);display:block}
 .owner small{color:var(--muted);font-size:13px}
 
@@ -318,6 +318,7 @@ textarea.input{height:110px;padding-top:13px;resize:vertical}
 
 /* Karta kontaktowa (zamiast formularza) */
 .contact-card{margin-top:26px;padding:26px 20px;border-radius:var(--radius-lg);background:var(--surface);border:1px solid var(--line);box-shadow:0 20px 40px -24px rgba(30,38,49,.35);text-align:center}
+.contact-card__avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;margin:0 auto 14px;border:3px solid #fff;box-shadow:0 6px 18px -6px rgba(30,38,49,.45)}
 .contact-card__label{font:600 12px/1 var(--font-head);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .contact-card__phone{display:block;margin:12px 0 4px;font:800 30px/1.1 var(--font-head);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
 .contact-card__who{color:var(--muted);font-size:14px}
@@ -408,7 +409,10 @@ textarea.input{height:110px;padding-top:13px;resize:vertical}
   .review{flex-basis:auto}
 
   .about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-  .about__media .photo{aspect-ratio:4/3.4;border-radius:22px}
+  .about__media{justify-self:end;width:100%;max-width:440px}
+  .about__media .photo{aspect-ratio:4/5;border-radius:22px}
+  .about__media img{object-position:center top}
+  .about .owner{display:none}
 
   .contact{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start}
   .contact .form-card{margin-top:0;padding:36px}
