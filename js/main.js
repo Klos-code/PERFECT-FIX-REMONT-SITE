@@ -127,36 +127,85 @@ document.addEventListener('DOMContentLoaded', () => {
     const set = (v) => { const p = Math.max(0, Math.min(100, v)); el.style.setProperty('--pos', p + '%'); range.value = p; };
     const fromEvent = (e) => { const r = el.getBoundingClientRect(); set(((e.clientX - r.left) / r.width) * 100); };
     let dragging = false;
-    el.addEventListener('pointerdown', (e) => { dragging = true; el.setPointerCapture(e.pointerId); fromEvent(e); });
+    let hintId = 0; // każde dotknięcie przerywa trwającą podpowiedź
+    el.addEventListener('pointerdown', (e) => { hintId++; dragging = true; el.setPointerCapture(e.pointerId); fromEvent(e); });
     el.addEventListener('pointermove', (e) => { if (dragging) fromEvent(e); });
     ['pointerup', 'pointercancel'].forEach((t) => el.addEventListener(t, () => { dragging = false; }));
-    range.addEventListener('input', () => set(+range.value));
+    range.addEventListener('input', () => { hintId++; set(+range.value); });
 
-    // Podpowiedź przy pierwszym wyświetleniu: suwak lekko „pokazuje”, że da się go przesuwać
+    // Podpowiedź: suwak lekko „pokazuje”, że da się go przesuwać
+    const playHint = (keys, delay) => {
+      if (reduceMotion) { set(50); return; }
+      const id = ++hintId;
+      const seg = 650;
+      const t0 = performance.now() + delay;
+      const ease = (k) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+      const tick = (t) => {
+        if (id !== hintId) return;
+        const e = Math.max(0, t - t0);
+        const n = Math.floor(e / seg);
+        if (n >= keys.length - 1) { set(keys[keys.length - 1]); return; }
+        set(keys[n] + (keys[n + 1] - keys[n]) * ease((e % seg) / seg));
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    el.addEventListener('ba:hint', () => playHint([50, 64, 38, 50], 120));
     if (!reduceMotion && 'IntersectionObserver' in window) {
-      let touched = false;
-      el.addEventListener('pointerdown', () => { touched = true; }, { once: true });
       const hint = new IntersectionObserver(([en]) => {
         if (!en.isIntersecting) return;
         hint.disconnect();
-        const keys = [50, 72, 30, 50];
-        const seg = 650;
-        const t0 = performance.now() + 500;
-        const ease = (k) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
-        const tick = (t) => {
-          if (touched) return;
-          const e = Math.max(0, t - t0);
-          const n = Math.floor(e / seg);
-          if (n >= keys.length - 1) { set(50); return; }
-          const k = ease((e % seg) / seg);
-          set(keys[n] + (keys[n + 1] - keys[n]) * k);
-          requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
+        playHint([50, 72, 30, 50], 500);
       }, { threshold: 0.6 });
       hint.observe(el);
     }
   });
+
+  // ===== Przełączanie pomieszczeń w porównaniu przed/po =====
+  const tabs = [...document.querySelectorAll('.ba-tab')];
+  const baSlider = document.getElementById('ba-slider');
+  if (tabs.length && baSlider) {
+    const imgAfter = baSlider.querySelector('.ba-after img');
+    const imgBefore = baSlider.querySelector('.ba-before img');
+    const preload = (src) => new Promise((res) => { const i = new Image(); i.onload = i.onerror = res; i.src = src; });
+    let busy = 0;
+    const select = async (tab, focus) => {
+      if (tab.getAttribute('aria-selected') === 'true') return;
+      tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+      if (focus) tab.focus();
+      const id = ++busy;
+      const d = tab.dataset;
+      baSlider.classList.add('is-switching');
+      await Promise.all([preload(d.after), preload(d.before), new Promise((r) => setTimeout(r, reduceMotion ? 0 : 280))]);
+      if (id !== busy) return;
+      [[imgAfter, d.after, d.altAfter], [imgBefore, d.before, d.altBefore]].forEach(([img, src, alt]) => {
+        img.src = src; img.alt = alt; img.width = +d.w; img.height = +d.h;
+      });
+      baSlider.style.setProperty('--pos', '50%');
+      requestAnimationFrame(() => {
+        baSlider.classList.remove('is-switching');
+        baSlider.dispatchEvent(new Event('ba:hint'));
+      });
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (e) => {
+        const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!k) return;
+        e.preventDefault();
+        select(tabs[(i + k + tabs.length) % tabs.length], true);
+      });
+    });
+    // Zdjęcia kolejnych pomieszczeń ładują się w tle, gdy sekcja jest blisko
+    if ('IntersectionObserver' in window) {
+      const pre = new IntersectionObserver(([en]) => {
+        if (!en.isIntersecting) return;
+        pre.disconnect();
+        tabs.forEach((t) => { preload(t.dataset.after); preload(t.dataset.before); });
+      }, { rootMargin: '400px' });
+      pre.observe(baSlider);
+    }
+  }
 
   // ===== Podgląd zdjęć (galeria) =====
   const lb = document.getElementById('lightbox');
