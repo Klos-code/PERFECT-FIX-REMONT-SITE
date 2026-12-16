@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ===== Dodatkowe animacje: kolejność elementów list, rysowanie ikon, tło hero =====
-  document.querySelectorAll('.stagger').forEach((list) => {
+  document.querySelectorAll('.stagger, .strip').forEach((list) => {
     [...list.children].forEach((li, i) => li.style.setProperty('--i', Math.min(i, 16)));
   });
   if (!reduceMotion) {
@@ -207,9 +207,26 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // ===== Inne realizacje: strzałki przewijania =====
+  const strip = document.querySelector('.strip');
+  if (strip) {
+    const btns = document.querySelectorAll('.others__btn');
+    const update = () => {
+      const max = strip.scrollWidth - strip.clientWidth - 2;
+      btns.forEach((b) => { b.disabled = +b.dataset.dir < 0 ? strip.scrollLeft <= 2 : strip.scrollLeft >= max; });
+    };
+    btns.forEach((b) => b.addEventListener('click', () => {
+      strip.scrollBy({ left: +b.dataset.dir * strip.clientWidth * 0.8, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }));
+    strip.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
+    update();
+  }
+
   // ===== Podgląd zdjęć (galeria) =====
   const lb = document.getElementById('lightbox');
-  const shots = [...document.querySelectorAll('.gallery .photo:not(.ba-slider) img')];
+  const shots = [...document.querySelectorAll('.gallery .photo:not(.ba-slider) img, .strip__item img')];
   if (lb && shots.length && typeof lb.showModal === 'function') {
     const img = lb.querySelector('img');
     const cap = lb.querySelector('figcaption');
