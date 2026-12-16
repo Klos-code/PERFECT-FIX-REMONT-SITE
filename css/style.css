@@ -295,13 +295,14 @@ body.menu-open{overflow:hidden}
 
 /* Wejście sekcji hero po załadowaniu strony */
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@keyframes photoIn{from{opacity:0;clip-path:inset(12% 12% 12% 12% round 22px);transform:scale(1.06)}to{opacity:1;clip-path:inset(0 0 0 0 round 0);transform:none}}
+@keyframes photoIn{from{opacity:.2;clip-path:inset(12% 12% 12% 12% round 22px);transform:scale(1.06)}to{opacity:1;clip-path:inset(0 0 0 0 round 0);transform:none}}
 .hero__text>*{opacity:0;animation:fadeUp .9s var(--ease-out) forwards}
 .hero__text>:nth-child(1){animation-delay:.05s}
 .hero__text>:nth-child(3){animation-delay:.42s}
 .hero__text>:nth-child(4){animation-delay:.54s}
 .hero__text>:nth-child(5){animation-delay:.66s}
-.hero__media{opacity:0;animation:photoIn 1.2s var(--ease-out) .3s forwards}
+/* Zdjęcie nie startuje od zera: Chrome/PageSpeed liczy LCP tylko z widocznych elementów */
+.hero__media{animation:photoIn 1.2s var(--ease-out) .3s both}
 /* Nagłówek: każda linia wysuwa się spod maski */
 .hero__text>h1{opacity:1;animation:none}
 .hero h1 .ln>span{transform:translateY(105%);animation:lineUp 1s var(--ease-out) forwards}
