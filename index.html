@@ -55,10 +55,10 @@
       <span><b>Perfect Fix</b> <small>Remont</small></span>
     </a>
     <nav class="nav" aria-label="Menu główne">
-      <a href="#uslugi">Usługi</a>
-      <a href="#jak-pracujemy">Jak pracujemy</a>
       <a href="#realizacje">Realizacje</a>
       <a href="#opinie">Opinie</a>
+      <a href="#uslugi">Usługi</a>
+      <a href="#jak-pracujemy">Jak pracujemy</a>
       <a href="#o-nas">O&nbsp;nas</a>
     </nav>
     <div class="header__actions">
@@ -71,10 +71,10 @@
 </header>
 
 <nav class="mobile-menu" id="mobile-menu" aria-label="Menu">
-  <a href="#uslugi">Usługi</a>
-  <a href="#jak-pracujemy">Jak pracujemy</a>
   <a href="#realizacje">Realizacje</a>
   <a href="#opinie">Opinie</a>
+  <a href="#uslugi">Usługi</a>
+  <a href="#jak-pracujemy">Jak pracujemy</a>
   <a href="#o-nas">O&nbsp;nas</a>
   <a class="btn btn--primary btn--block" href="#kontakt">Bezpłatna wycena</a>
   <div class="mobile-menu__contact">+48&nbsp;723&nbsp;592&nbsp;087 · Katowice i&nbsp;aglomeracja śląska</div>
@@ -111,7 +111,7 @@
     <div class="hero__text">
       <span class="eyebrow">Katowice i&nbsp;aglomeracja śląska</span>
       <h1><span class="ln"><span>Wykańczamy</span></span> <span class="ln"><span>mieszkania i&nbsp;domy</span></span> <span class="ln"><span><em>pod klucz</em></span></span></h1>
-      <p>Prowadzimy remont od projektu do odbioru kluczy: łazienki, podłogi, gładzie, elektryka i&nbsp;hydraulika. Jedna ekipa, jedna umowa i&nbsp;2 lata gwarancji.</p>
+      <p>Prowadzimy remont od projektu do odbioru kluczy: łazienki, podłogi, gładzie, elektryka i&nbsp;hydraulika. Jedna ekipa, jedna umowa i&nbsp;2&nbsp;lata gwarancji.</p>
       <div class="hero__cta">
         <a class="btn btn--primary" href="#kontakt">Bezpłatna wycena
           <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -119,8 +119,23 @@
       </div>
       <a class="rating-chip" href="#opinie"><span class="stars" aria-hidden="true">★★★★★</span><span><b>5,0/5</b> · 10&nbsp;opinii na Oferteo</span></a>
     </div>
+    <!-- Porównanie przed/po od razu na pierwszym ekranie. Zdjęcia *-przed / *-po są wyrównane do tego samego kadru. -->
     <div class="hero__media">
-      <figure class="photo"><img src="images/realizacje/kuchnia.webp" alt="Kuchnia po remoncie: zabudowa w kolorze drewna i grafitu" width="670" height="1191" fetchpriority="high"><figcaption>Kuchnia po remoncie</figcaption></figure>
+      <div class="ba-block">
+        <div class="ba-tabs" role="tablist" aria-label="Przed i po remoncie — wybierz pomieszczenie">
+          <button class="ba-tab" id="ba-tab-1" type="button" role="tab" aria-selected="true" tabindex="0" aria-controls="ba-slider" data-before="images/realizacje/przedpokoj-przed.webp" data-after="images/realizacje/przedpokoj-po.webp" data-w="620" data-h="930" data-alt-before="Przedpokój przed remontem: stare drzwi wejściowe i niebieskie ściany" data-alt-after="Przedpokój po remoncie: nowe drzwi, gładkie ściany i panele">Przedpokój</button>
+          <button class="ba-tab" id="ba-tab-2" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ba-slider" data-before="images/realizacje/lazienka-przed.webp" data-after="images/realizacje/lazienka-po.webp" data-w="448" data-h="672" data-alt-before="Łazienka przed remontem: wanna i stara wnęka" data-alt-after="Łazienka po remoncie: kabina prysznicowa, półki we wnęce i zabudowa pralki">Łazienka</button>
+          <button class="ba-tab" id="ba-tab-3" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ba-slider" data-before="images/realizacje/kuchnia-przed.webp" data-after="images/realizacje/kuchnia-po.webp" data-w="676" data-h="1014" data-alt-before="Kuchnia w trakcie remontu" data-alt-after="Kuchnia po remoncie: zabudowa w kolorze drewna i grafitu">Kuchnia</button>
+        </div>
+        <figure class="photo ba-slider" id="ba-slider" role="tabpanel" aria-labelledby="ba-tab-1">
+          <div class="ba-layer ba-after"><img src="images/realizacje/przedpokoj-po.webp" alt="Przedpokój po remoncie: nowe drzwi, gładkie ściany i panele" width="620" height="930" fetchpriority="high"></div>
+          <div class="ba-layer ba-before"><img src="images/realizacje/przedpokoj-przed.webp" alt="Przedpokój przed remontem: stare drzwi wejściowe i niebieskie ściany" width="620" height="930"></div>
+          <span class="ba-line" aria-hidden="true"><span class="ba-knob"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></span>
+          <input class="ba-range" type="range" min="0" max="100" step="5" value="50" aria-label="Porównanie: przesuń, aby zobaczyć stan przed i po remoncie">
+          <b class="tag tag--l">PRZED</b><b class="tag tag--r">PO</b>
+          <span class="ba-hint" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>Przesuń, aby porównać</span>
+        </figure>
+      </div>
     </div>
   </div>
 </section>
@@ -134,6 +149,78 @@
     <div class="stat reveal"><div class="num"><span data-count="2">2</span><small> lata</small></div><p>na rynku remontów</p></div>
   </div>
 </div>
+
+<!-- ================= REALIZACJE ================= -->
+<section class="section" id="realizacje">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Realizacje</span>
+      <h2>Gotowe wnętrza</h2>
+      <p class="lead">Mieszkania po naszych remontach. Kliknij zdjęcie, żeby je powiększyć.</p>
+    </div>
+    <!-- Kliknięcie w zdjęcie otwiera je na pełnym ekranie. Pierwsze zdjęcie jest duże (gallery__big). -->
+    <div class="gallery">
+      <figure class="photo gallery__big reveal"><img src="images/realizacje/kuchnia.webp" alt="Kuchnia po remoncie: zabudowa w kolorze drewna i grafitu" width="670" height="1191" loading="lazy" style="object-position:50% 46%"><figcaption>Kuchnia</figcaption></figure>
+      <figure class="photo reveal"><img src="images/realizacje/lazienka.webp" alt="Łazienka po remoncie: płytki w marmurowy wzór i kabina prysznicowa" width="688" height="1223" loading="lazy" style="object-position:50% 45%"><figcaption>Łazienka</figcaption></figure>
+      <figure class="photo reveal"><img src="images/realizacje/pokoj.webp" alt="Pokój po remoncie: gładzie, panele i nowe oświetlenie" width="720" height="1280" loading="lazy" style="object-position:50% 35%"><figcaption>Pokój</figcaption></figure>
+      <figure class="photo reveal"><img src="images/realizacje/pokoj-cegla.webp" alt="Pokój z odnowioną cegłą i grzejnikiem kolumnowym" width="720" height="960" loading="lazy" style="object-position:50% 30%"><figcaption>Pokój z&nbsp;cegłą</figcaption></figure>
+      <figure class="photo reveal"><img src="images/realizacje/korytarz.webp" alt="Korytarz po remoncie: gładzie, nowe drzwi i panele" width="720" height="940" loading="lazy" style="object-position:50% 55%"><figcaption>Korytarz</figcaption></figure>
+    </div>
+    <div class="others reveal">
+      <div class="others__head">
+        <div>
+          <h3 class="works__title">Inne realizacje</h3>
+          <p class="others__lead">Kompleksowe wykończenia z&nbsp;innych obiektów.</p>
+        </div>
+        <div class="others__nav">
+          <button class="others__btn" type="button" data-dir="-1" aria-label="Poprzednie zdjęcia"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button class="others__btn" type="button" data-dir="1" aria-label="Następne zdjęcia"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <section class="strip" tabindex="0" aria-label="Inne realizacje — przewiń w bok">
+        <figure class="photo strip__item strip__item--wide"><img src="images/realizacje/inne-kuchnia.webp" alt="Kuchnia w zabudowie grafit i drewno, połączona z salonem" width="1190" height="720" loading="lazy"><figcaption>Kuchnia</figcaption></figure>
+        <figure class="photo strip__item"><img src="images/realizacje/inne-lazienka-drewno.webp" alt="Łazienka z płytkami drewnopodobnymi i czarną kabiną prysznicową" width="690" height="1227" loading="lazy"><figcaption>Łazienka</figcaption></figure>
+        <figure class="photo strip__item"><img src="images/realizacje/inne-lamele.webp" alt="Ściana z lamelami w salonie" width="720" height="1280" loading="lazy"><figcaption>Lamele na ścianie</figcaption></figure>
+        <figure class="photo strip__item strip__item--wide"><img src="images/realizacje/inne-pokoj.webp" alt="Pokój po remoncie: gładzie, panele, nowe drzwi i oświetlenie" width="1280" height="720" loading="lazy"><figcaption>Pokój</figcaption></figure>
+        <figure class="photo strip__item"><img src="images/realizacje/inne-lazienka-wc.webp" alt="Łazienka z WC podwieszanym, płytkami w marmurowy wzór i szafką" width="688" height="1223" loading="lazy"><figcaption>Łazienka z&nbsp;WC</figcaption></figure>
+        <figure class="photo strip__item"><img src="images/realizacje/inne-salon-lamele.webp" alt="Salon z lamelami i komodą" width="560" height="760" loading="lazy"><figcaption>Salon</figcaption></figure>
+        <figure class="photo strip__item"><img src="images/realizacje/inne-prysznic.webp" alt="Kabina prysznicowa z czarnymi profilami" width="720" height="1280" loading="lazy"><figcaption>Prysznic</figcaption></figure>
+      </section>
+    </div>
+    <a class="link" href="https://www.instagram.com/perfixremont/" target="_blank" rel="noopener">Więcej realizacji na Instagramie <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- ================= OPINIE ================= -->
+<!-- Opinie skopiowane z profilu Oferteo (6 z 10, wszystkie 10 na 5 gwiazdek) -->
+<section class="section section--white" id="opinie">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Opinie klientów</span>
+      <h2>Zaufali nam</h2>
+      <p class="lead">Wybrane opinie z&nbsp;naszego profilu na Oferteo&nbsp;— każda oznaczona tam jako „Opinia potwierdzona”. Wszystkie opinie znajdziesz pod linkiem.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="rev-score reveal">
+        <div class="rev-score__big">5,0</div>
+        <div>
+          <div class="stars" role="img" aria-label="Ocena 5,0 na 5">★★★★★</div>
+          <p>na podstawie 10&nbsp;opinii</p>
+          <span class="badge">Opinie na Oferteo</span>
+        </div>
+        <a class="btn btn--outline btn--block reviews-cta" href="https://www.oferteo.pl/perfectfix-remont/firma/6498924" target="_blank" rel="noopener">Wszystkie opinie na Oferteo <span aria-hidden="true">↗</span></a>
+      </div>
+      <ul class="reviews reveal stagger">
+        <li class="review"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>Współpracowaliśmy z&nbsp;tą firmą i&nbsp;mogę powiedzieć, że są to prawdziwi profesjonaliści w&nbsp;swojej dziedzinie. Znajdują oryginalne rozwiązanie problemu, są terminowi, atmosfera jest bardzo miła. Gorąco polecam 👍</blockquote><div class="review__who"><div class="review__av">Y</div><span><b>Y.K.</b> · opinia potwierdzona</span></div></li>
+        <li class="review"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>Panowie wykonali tynkowanie wewnętrzne garażu. Dobry kontakt, praca wykonana szybko, sprawnie i&nbsp;tak jak oczekiwaliśmy. Polecam!</blockquote><div class="review__who"><div class="review__av">R</div><span><b>R.</b> · tynkowanie garażu</span></div></li>
+        <li class="review"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>Profesjonalna robota poprzedzona szczegółową wyceną. Panowie konkretni, a&nbsp;przy tym elastyczni.</blockquote><div class="review__who"><div class="review__av">J</div><span><b>J.</b> · opinia potwierdzona</span></div></li>
+        <li class="review"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>Firma projektowała nam elewację. Wszystko sprawnie, bez problemów, kompleksowo! Polecam!</blockquote><div class="review__who"><div class="review__av">W</div><span><b>W.</b> · projekt elewacji domu, Rachowice</span></div></li>
+        <li class="review"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>Bardzo zadowolona z&nbsp;usług. Wysoka jakość usług. Robota zrobiona w&nbsp;terminie. Polecam</blockquote><div class="review__who"><div class="review__av">T</div><span><b>T.</b> · opinia potwierdzona</span></div></li>
+        <li class="review"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>Polecam, pełen profesjonalizm! Panowie wykonali świetną robotę w&nbsp;umówionym terminie.</blockquote><div class="review__who"><div class="review__av">M</div><span><b>M.O.</b> · opinia potwierdzona</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
 <!-- ================= USŁUGI ================= -->
 <section class="section" id="uslugi">
@@ -166,99 +253,8 @@
       <li class="step reveal"><div class="step__n">1</div><div><h3>Zgłoszenie</h3><p>Dzwonisz lub piszesz na WhatsApp albo Telegram&nbsp;— omawiamy zakres i&nbsp;umawiamy spotkanie.</p></div></li>
       <li class="step reveal"><div class="step__n">2</div><div><h3>Bezpłatny pomiar i&nbsp;wycena</h3><p>Przyjeżdżamy na miejsce, doradzamy i&nbsp;przygotowujemy kosztorys.</p></div></li>
       <li class="step reveal"><div class="step__n">3</div><div><h3>Umowa, harmonogram i&nbsp;materiały</h3><p>Cena i&nbsp;terminy w&nbsp;umowie. Przygotowujemy listy materiałów, zamawiamy je i&nbsp;organizujemy dostawę z&nbsp;rozładunkiem.</p></div></li>
-      <li class="step reveal"><div class="step__n">4</div><div><h3>Realizacja i&nbsp;odbiór</h3><p>Wspólny odbiór prac i&nbsp;2 lata gwarancji.</p></div></li>
+      <li class="step reveal"><div class="step__n">4</div><div><h3>Realizacja i&nbsp;odbiór</h3><p>Wspólny odbiór prac i&nbsp;2&nbsp;lata gwarancji.</p></div></li>
     </ol>
-  </div>
-</section>
-
-<!-- ================= REALIZACJE ================= -->
-<section class="section section--white" id="realizacje">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Realizacje</span>
-      <h2>Przed i&nbsp;po</h2>
-      <p class="lead">To samo miejsce przed remontem i&nbsp;po nim. Przesuń suwak, żeby porównać.</p>
-    </div>
-    <div class="works">
-      <div class="ba-block reveal">
-        <div class="ba-tabs" role="tablist" aria-label="Wybierz pomieszczenie">
-          <button class="ba-tab" id="ba-tab-1" type="button" role="tab" aria-selected="true" tabindex="0" aria-controls="ba-slider" data-before="images/realizacje/przedpokoj-przed.webp" data-after="images/realizacje/przedpokoj-po.webp" data-w="620" data-h="930" data-alt-before="Przedpokój przed remontem: stare drzwi wejściowe i niebieskie ściany" data-alt-after="Przedpokój po remoncie: nowe drzwi, gładkie ściany i panele">Przedpokój</button>
-          <button class="ba-tab" id="ba-tab-2" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ba-slider" data-before="images/realizacje/lazienka-przed.webp" data-after="images/realizacje/lazienka-po.webp" data-w="448" data-h="672" data-alt-before="Łazienka przed remontem: wanna i stara wnęka" data-alt-after="Łazienka po remoncie: kabina prysznicowa, półki we wnęce i zabudowa pralki">Łazienka</button>
-          <button class="ba-tab" id="ba-tab-3" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ba-slider" data-before="images/realizacje/kuchnia-przed.webp" data-after="images/realizacje/kuchnia-po.webp" data-w="676" data-h="1014" data-alt-before="Kuchnia w trakcie remontu" data-alt-after="Kuchnia po remoncie: zabudowa w kolorze drewna i grafitu">Kuchnia</button>
-        </div>
-        <!-- Zdjęcia przed/po są wyrównane do tego samego kadru (pliki *-przed / *-po w images/realizacje). -->
-        <figure class="photo ba-slider" id="ba-slider" role="tabpanel" aria-labelledby="ba-tab-1">
-          <div class="ba-layer ba-after"><img src="images/realizacje/przedpokoj-po.webp" alt="Przedpokój po remoncie: nowe drzwi, gładkie ściany i panele" width="620" height="930" loading="lazy"></div>
-          <div class="ba-layer ba-before"><img src="images/realizacje/przedpokoj-przed.webp" alt="Przedpokój przed remontem: stare drzwi wejściowe i niebieskie ściany" width="620" height="930" loading="lazy"></div>
-          <span class="ba-line" aria-hidden="true"><span class="ba-knob"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></span>
-          <input class="ba-range" type="range" min="0" max="100" step="5" value="50" aria-label="Porównanie: przesuń, aby zobaczyć stan przed i po remoncie">
-          <b class="tag tag--l">PRZED</b><b class="tag tag--r">PO</b>
-        </figure>
-      </div>
-      <div class="works__side">
-        <h3 class="works__title reveal">Gotowe wnętrza</h3>
-        <div class="gallery">
-          <!-- Kliknięcie w zdjęcie otwiera je na pełnym ekranie. -->
-          <figure class="photo reveal"><img src="images/realizacje/lazienka.webp" alt="Łazienka po remoncie: płytki w marmurowy wzór i kabina prysznicowa" width="688" height="1223" loading="lazy" style="object-position:50% 45%"><figcaption>Łazienka</figcaption></figure>
-          <figure class="photo reveal"><img src="images/realizacje/pokoj.webp" alt="Pokój po remoncie: gładzie, panele i nowe oświetlenie" width="720" height="1280" loading="lazy" style="object-position:50% 35%"><figcaption>Pokój</figcaption></figure>
-          <figure class="photo reveal"><img src="images/realizacje/pokoj-cegla.webp" alt="Pokój z odnowioną cegłą i grzejnikiem kolumnowym" width="720" height="960" loading="lazy" style="object-position:50% 30%"><figcaption>Pokój z&nbsp;cegłą</figcaption></figure>
-          <figure class="photo reveal"><img src="images/realizacje/korytarz.webp" alt="Korytarz po remoncie: gładzie, nowe drzwi i panele" width="720" height="940" loading="lazy" style="object-position:50% 55%"><figcaption>Korytarz</figcaption></figure>
-        </div>
-      </div>
-    </div>
-    <div class="others reveal">
-      <div class="others__head">
-        <div>
-          <h3 class="works__title">Inne realizacje</h3>
-          <p class="others__lead">Kompleksowe wykończenia z&nbsp;innych obiektów.</p>
-        </div>
-        <div class="others__nav">
-          <button class="others__btn" type="button" data-dir="-1" aria-label="Poprzednie zdjęcia"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-          <button class="others__btn" type="button" data-dir="1" aria-label="Następne zdjęcia"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-        </div>
-      </div>
-      <section class="strip" tabindex="0" aria-label="Inne realizacje — przewiń w bok">
-        <figure class="photo strip__item strip__item--wide"><img src="images/realizacje/inne-kuchnia.webp" alt="Kuchnia w zabudowie grafit i drewno, połączona z salonem" width="1190" height="720" loading="lazy"><figcaption>Kuchnia</figcaption></figure>
-        <figure class="photo strip__item"><img src="images/realizacje/inne-lazienka-drewno.webp" alt="Łazienka z płytkami drewnopodobnymi i czarną kabiną prysznicową" width="690" height="1227" loading="lazy"><figcaption>Łazienka</figcaption></figure>
-        <figure class="photo strip__item"><img src="images/realizacje/inne-lamele.webp" alt="Ściana z lamelami w salonie" width="720" height="1280" loading="lazy"><figcaption>Lamele na ścianie</figcaption></figure>
-        <figure class="photo strip__item strip__item--wide"><img src="images/realizacje/inne-pokoj.webp" alt="Pokój po remoncie: gładzie, panele, nowe drzwi i oświetlenie" width="1280" height="720" loading="lazy"><figcaption>Pokój</figcaption></figure>
-        <figure class="photo strip__item"><img src="images/realizacje/inne-lazienka-wc.webp" alt="Łazienka z WC podwieszanym, płytkami w marmurowy wzór i szafką" width="688" height="1223" loading="lazy"><figcaption>Łazienka z&nbsp;WC</figcaption></figure>
-        <figure class="photo strip__item"><img src="images/realizacje/inne-salon-lamele.webp" alt="Salon z lamelami i komodą" width="560" height="760" loading="lazy"><figcaption>Salon</figcaption></figure>
-        <figure class="photo strip__item"><img src="images/realizacje/inne-prysznic.webp" alt="Kabina prysznicowa z czarnymi profilami" width="720" height="1280" loading="lazy"><figcaption>Prysznic</figcaption></figure>
-      </section>
-    </div>
-    <a class="link" href="https://www.instagram.com/perfixremont/" target="_blank" rel="noopener">Więcej realizacji na Instagramie <span aria-hidden="true">→</span></a>
-  </div>
-</section>
-
-<!-- ================= OPINIE ================= -->
-<!-- Opinie skopiowane z profilu Oferteo (6 z 10, wszystkie 10 na 5 gwiazdek) -->
-<section class="section" id="opinie">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Opinie klientów</span>
-      <h2>Zaufali nam</h2>
-      <p class="lead">Wybrane opinie z&nbsp;naszego profilu na Oferteo&nbsp;— każda oznaczona tam jako „Opinia potwierdzona”. Wszystkie opinie znajdziesz pod linkiem.</p>
-    </div>
-    <div class="reviews-grid">
-      <div class="rev-score reveal">
-        <div class="rev-score__big">5,0</div>
-        <div>
-          <div class="stars" role="img" aria-label="Ocena 5,0 na 5">★★★★★</div>
-          <p>na podstawie 10&nbsp;opinii</p>
-          <span class="badge">Opinie na Oferteo</span>
-        </div>
-        <a class="btn btn--outline btn--block reviews-cta" href="https://www.oferteo.pl/perfectfix-remont/firma/6498924" target="_blank" rel="noopener">Wszystkie opinie na Oferteo <span aria-hidden="true">↗</span></a>
-      </div>
-      <ul class="reviews reveal stagger">
-        <li class="review"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>Współpracowaliśmy z&nbsp;tą firmą i&nbsp;mogę powiedzieć, że są to prawdziwi profesjonaliści w&nbsp;swojej dziedzinie. Znajdują oryginalne rozwiązanie problemu, są terminowi, atmosfera jest bardzo miła. Gorąco polecam 👍</blockquote><div class="review__who"><div class="review__av">Y</div><span><b>Y.K.</b> · opinia potwierdzona</span></div></li>
-        <li class="review"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>Panowie wykonali tynkowanie wewnętrzne garażu. Dobry kontakt, praca wykonana szybko, sprawnie i&nbsp;tak jak oczekiwaliśmy. Polecam!</blockquote><div class="review__who"><div class="review__av">R</div><span><b>R.</b> · tynkowanie garażu</span></div></li>
-        <li class="review"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>Profesjonalna robota poprzedzona szczegółową wyceną. Panowie konkretni, a&nbsp;przy tym elastyczni.</blockquote><div class="review__who"><div class="review__av">J</div><span><b>J.</b> · opinia potwierdzona</span></div></li>
-        <li class="review"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>Firma projektowała nam elewację. Wszystko sprawnie, bez problemów, kompleksowo! Polecam!</blockquote><div class="review__who"><div class="review__av">W</div><span><b>W.</b> · projekt elewacji domu, Rachowice</span></div></li>
-        <li class="review"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>Bardzo zadowolona z&nbsp;usług. Wysoka jakość usług. Robota zrobiona w&nbsp;terminie. Polecam</blockquote><div class="review__who"><div class="review__av">T</div><span><b>T.</b> · opinia potwierdzona</span></div></li>
-        <li class="review"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>Polecam, pełen profesjonalizm! Panowie wykonali świetną robotę w&nbsp;umówionym terminie.</blockquote><div class="review__who"><div class="review__av">M</div><span><b>M.O.</b> · opinia potwierdzona</span></div></li>
-      </ul>
-    </div>
   </div>
 </section>
 
@@ -365,9 +361,9 @@
       <div>
         <p class="footer__title">Na skróty</p>
         <ul class="footer__links">
-          <li><a href="#uslugi">Usługi</a></li>
           <li><a href="#realizacje">Realizacje</a></li>
           <li><a href="#opinie">Opinie</a></li>
+          <li><a href="#uslugi">Usługi</a></li>
           <li><a href="#obszar">Obszar działania</a></li>
           <li><a href="#kontakt">Bezpłatna wycena</a></li>
         </ul>

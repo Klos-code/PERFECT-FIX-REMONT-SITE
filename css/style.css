@@ -35,7 +35,7 @@ a{color:inherit}
 button{font:inherit;color:inherit}
 h1,h2,h3,.btn,.num{font-family:var(--font-head)}
 .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 20px}
-.section{padding:64px 0}
+.section{padding:56px 0}
 .section--white{background:var(--surface)}
 .section--dark{background:var(--navy-800);color:#fff}
 .skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--accent);color:var(--accent-ink);padding:10px 14px;border-radius:8px;font-weight:600}
@@ -74,6 +74,8 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 /* ---------- Nagłówek ---------- */
 .header{position:sticky;top:0;z-index:50;background:var(--navy-900);color:#fff;border-bottom:1px solid rgba(127,140,155,.18);transition:box-shadow .3s,background .3s}
 .header.is-scrolled{box-shadow:0 10px 30px -12px rgba(0,0,0,.45);background:rgba(30,38,49,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+/* Nad nagłówkiem — ten sam kolor (pod półprzezroczystym paskiem przeglądarki na iPhonie nie prześwituje treść) */
+.header::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:200px;background:inherit;pointer-events:none}
 .header__inner{display:flex;align-items:center;justify-content:space-between;height:66px;transition:height .3s var(--ease-out)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
 .brand img{width:36px;height:38px}
@@ -113,7 +115,13 @@ body.menu-open{overflow:hidden}
 .rating-chip{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--steel-300);text-decoration:none}
 .rating-chip b{color:#fff}
 .stars{color:var(--star);letter-spacing:1px}
-.hero__media{margin-top:28px}
+/* Telefon i tablet: nagłówek -> porównanie przed/po -> opis, przyciski, ocena */
+@media (max-width:999px){
+  .hero__grid{display:flex;flex-direction:column}
+  .hero__text{display:contents}
+  .hero__media{order:1;margin:6px 0 24px}
+  .hero__text>p,.hero__cta,.rating-chip{order:2}
+}
 
 /* Rzut mieszkania w tle hero */
 .hero__plan{position:absolute;right:-30%;top:-4%;width:120%;opacity:.09;pointer-events:none;color:#C9D3DE;transform:translate3d(0,var(--py,0px),0);will-change:transform}
@@ -132,8 +140,6 @@ body.menu-open{overflow:hidden}
 .photo__zoom{position:absolute;inset:0;z-index:2;width:100%;height:100%;border:0;border-radius:inherit;background:transparent;cursor:zoom-in}
 .photo__zoom:focus-visible{outline-offset:-3px}
 @media (hover:hover){.photo.is-zoomable:hover img{transform:scale(1.05)}}
-.hero .photo{aspect-ratio:4/3}
-.hero .photo img{object-position:50% 46%}
 .tag{position:absolute;top:10px;font:700 10px/1 var(--font-head);letter-spacing:.1em;padding:6px 8px;border-radius:5px;background:#fff;color:var(--ink)}
 .tag--l{left:10px}.tag--r{right:10px}
 
@@ -167,17 +173,22 @@ body.menu-open{overflow:hidden}
 .step p{font-size:14px;color:var(--steel-300)}
 
 /* ---------- Realizacje ---------- */
-.works{margin-top:26px}
 .ba-tabs{display:flex;gap:4px;padding:4px;margin-bottom:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
 .ba-tab{flex:1;min-height:42px;border:0;border-radius:9px;background:transparent;font:600 14px/1 var(--font-head);color:var(--muted);cursor:pointer;transition:background .3s var(--ease-out),color .3s,box-shadow .3s}
 .ba-tab:hover{color:var(--ink)}
 .ba-tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 3px 10px -3px rgba(30,38,49,.22)}
-.works__title{font-size:18px;font-weight:800;margin:34px 0 14px}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero .ba-tabs{background:rgba(255,255,255,.06);border-color:rgba(160,172,186,.22)}
+.hero .ba-tab{color:var(--steel-300)}
+.hero .ba-tab:hover{color:#fff}
+.hero .ba-tab[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
+.works__title{font-size:18px;font-weight:800;margin:0 0 4px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
 .gallery .photo{aspect-ratio:1}
+.gallery .gallery__big{grid-row:span 2;aspect-ratio:auto}
+.gallery .gallery__big img{position:absolute;inset:0}
 
 /* Suwak przed/po */
-.ba-slider{--pos:50%;aspect-ratio:2/3;border-radius:var(--radius-lg);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.ba-slider{--pos:50%;aspect-ratio:4/5;border-radius:var(--radius-lg);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
 .ba-layer{position:absolute;inset:0}
 /* Przy zmianie pomieszczenia zdjęcia płynnie się przenikają */
 .ba-slider .ba-layer img{pointer-events:none;transition:opacity .28s ease,transform .6s var(--ease-out)}
@@ -189,11 +200,14 @@ body.menu-open{overflow:hidden}
 .ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
 .ba-slider:focus-within .ba-knob{outline:3px solid var(--accent);outline-offset:2px}
 .ba-slider .tag{z-index:3}
+/* Podpowiedź na zdjęciu — znika po pierwszym przesunięciu */
+.ba-hint{position:absolute;left:50%;bottom:14px;z-index:3;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;background:rgba(22,28,36,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:600 12.5px/1 var(--font-body);white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.ba-hint svg{width:16px;height:16px;stroke-width:2.2}
+.ba-slider.is-touched .ba-hint{opacity:0}
 
 /* Inne realizacje — jeden rząd przewijany w bok */
 .others{margin-top:40px}
 .others__head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}
-.others .works__title{margin:0 0 4px}
 .others__lead{font-size:14px;color:var(--muted)}
 .others__nav{display:none;gap:8px;flex:none}
 .others__btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,background .2s,opacity .2s}
@@ -235,6 +249,7 @@ body.menu-open{overflow:hidden}
 .review__who{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
 .review__av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--font-head);background:var(--accent-soft);color:var(--ink)}
 .reviews-cta{margin-top:4px;flex-basis:100%;font-size:14.5px;padding:0 16px}
+.section--white .rev-score,.section--white .review{background:var(--bg)}
 
 /* ---------- O firmie ---------- */
 .checklist{list-style:none;margin-top:20px;display:grid;gap:12px}
@@ -384,7 +399,7 @@ body.menu-open{overflow:hidden}
   .stat:first-child{padding-left:0;border-left:0}
   .services{grid-template-columns:1fr 1fr}
   .ba-block{max-width:480px;margin:0 auto}
-  .gallery{grid-template-columns:repeat(4,1fr)}
+  .gallery{grid-template-columns:repeat(3,1fr)}
   .strip{--h:300px;margin:0 -32px;padding:0 32px 6px;scroll-padding-inline:32px}
   .review{flex-basis:46%}
   .reviews{margin:14px -32px 0;padding:0 32px 6px}
@@ -419,15 +434,14 @@ body.menu-open{overflow:hidden}
   .section-head--center{text-align:center}
   .section-head--center .lead{margin:0 auto}
 
-  .hero{padding:80px 0 90px}
+  .hero{padding:64px 0 72px}
   .hero__grid{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
   .hero h1{font-size:clamp(44px,3.9vw,56px)}
   .hero h1 .ln{white-space:nowrap}
   .hero__plan{right:-4%;top:50%;width:62%;margin-top:-22%;opacity:.11}
   .hero__text p{font-size:18px;max-width:520px}
   .hero__cta{max-width:520px}
-  .hero__media{margin-top:0}
-  .hero .photo{aspect-ratio:5/5.2;border-radius:22px}
+  .hero__media .ba-block{max-width:440px;margin:0 0 0 auto}
 
   .stats__grid{padding-top:40px;padding-bottom:40px}
   .stat,.stat:nth-child(even),.stat:nth-child(n+3){padding:6px 28px}
@@ -445,10 +459,8 @@ body.menu-open{overflow:hidden}
   .step:not(:last-child)::after{left:56px;right:-12px;top:21px;bottom:auto;width:auto;height:2px;transform-origin:left}
   :where(.js) .step:not(:last-child)::after{transform:scaleX(0)}
 
-  .works{display:grid;grid-template-columns:440px 1fr;gap:48px;align-items:start;margin-top:44px}
-  .ba-block{max-width:none;margin:0}
-  .works__title{margin:12px 0 18px;font-size:20px}
-  .gallery{grid-template-columns:1fr 1fr;gap:16px}
+  .works__title{font-size:20px}
+  .gallery{gap:16px;margin-top:44px}
   .others{margin-top:56px}
   .others__nav{display:flex}
   /* Bez scroll-behavior:smooth — strzałki przewijają płynnie przez JS, a płynne „dociąganie” po załadowaniu

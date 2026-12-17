@@ -42,19 +42,22 @@ document.addEventListener('DOMContentLoaded', () => {
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  // ===== Dolny pasek (telefon): widoczny poza hero i kartą kontaktu =====
+  // ===== Dolny pasek (telefon): pojawia się, gdy przyciski z hero zostały przewinięte w górę; chowa się przy karcie kontaktu =====
   const bar = document.querySelector('.bar');
   const heroCta = document.querySelector('.hero__cta');
   const contactCard = document.querySelector('.contact-card');
   if (bar && heroCta && hasIO) {
-    const state = { hero: true, contact: false };
+    const state = { pastHero: false, contact: false };
     const update = () => {
-      const show = !state.hero && !state.contact;
+      const show = state.pastHero && !state.contact;
       bar.classList.toggle('is-visible', show);
       bar.inert = !show; // schowanego paska nie da się „wytabować”
     };
     update();
-    new IntersectionObserver(([en]) => { state.hero = en.isIntersecting; update(); }).observe(heroCta);
+    new IntersectionObserver(([en]) => {
+      state.pastHero = !en.isIntersecting && en.boundingClientRect.top < 0;
+      update();
+    }).observe(heroCta);
     if (contactCard) new IntersectionObserver(([en]) => { state.contact = en.isIntersecting; update(); }, { threshold: 0.15 }).observe(contactCard);
   } else if (bar) {
     bar.classList.add('is-visible');
@@ -135,10 +138,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const fromEvent = (e) => { const r = el.getBoundingClientRect(); set(((e.clientX - r.left) / r.width) * 100); };
     let dragging = false;
     let hintId = 0; // każde dotknięcie przerywa trwającą podpowiedź
-    el.addEventListener('pointerdown', (e) => { hintId++; dragging = true; el.setPointerCapture(e.pointerId); fromEvent(e); });
+    const touched = () => { hintId++; el.classList.add('is-touched'); }; // chowa napis „Przesuń, aby porównać”
+    el.addEventListener('pointerdown', (e) => { touched(); dragging = true; el.setPointerCapture(e.pointerId); fromEvent(e); });
     el.addEventListener('pointermove', (e) => { if (dragging) fromEvent(e); });
     ['pointerup', 'pointercancel'].forEach((t) => el.addEventListener(t, () => { dragging = false; }));
-    range.addEventListener('input', () => { hintId++; set(+range.value); });
+    range.addEventListener('input', () => { touched(); set(+range.value); });
 
     // Podpowiedź: suwak lekko „pokazuje”, że da się go przesuwać
     const playHint = (keys, delay) => {
@@ -162,8 +166,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const hint = new IntersectionObserver(([en]) => {
         if (!en.isIntersecting) return;
         hint.disconnect();
-        playHint([50, 72, 30, 50], 500);
-      }, { threshold: 0.6 });
+        playHint([50, 72, 30, 50], 1300); // po animacji wejścia pierwszego ekranu
+      }, { threshold: 0.4 });
       hint.observe(el);
     }
   });
@@ -205,15 +209,9 @@ document.addEventListener('DOMContentLoaded', () => {
         select(tabs[to], true);
       });
     });
-    // Zdjęcia kolejnych pomieszczeń ładują się w tle, gdy sekcja jest blisko
-    if (hasIO) {
-      const pre = new IntersectionObserver(([en]) => {
-        if (!en.isIntersecting) return;
-        pre.disconnect();
-        tabs.forEach((t) => { preload(t.dataset.after); preload(t.dataset.before); });
-      }, { rootMargin: '400px' });
-      pre.observe(baSlider);
-    }
+    // Zdjęcia pozostałych pomieszczeń ładują się w tle dopiero po wczytaniu strony
+    const preloadAll = () => setTimeout(() => tabs.forEach((t) => { preload(t.dataset.after); preload(t.dataset.before); }), 800);
+    if (document.readyState === 'complete') preloadAll(); else window.addEventListener('load', preloadAll, { once: true });
   }
 
   // ===== Inne realizacje: strzałki przewijania =====
