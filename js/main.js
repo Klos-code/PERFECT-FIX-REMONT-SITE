@@ -166,8 +166,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const hint = new IntersectionObserver(([en]) => {
         if (!en.isIntersecting) return;
         hint.disconnect();
-        playHint([50, 72, 30, 50], 1300); // po animacji wejścia pierwszego ekranu
-      }, { threshold: 0.4 });
+        playHint([50, 72, 30, 50], 500);
+      }, { threshold: 0.6 });
       hint.observe(el);
     }
   });
@@ -209,9 +209,16 @@ document.addEventListener('DOMContentLoaded', () => {
         select(tabs[to], true);
       });
     });
-    // Zdjęcia pozostałych pomieszczeń ładują się w tle dopiero po wczytaniu strony
-    const preloadAll = () => setTimeout(() => tabs.forEach((t) => { preload(t.dataset.after); preload(t.dataset.before); }), 800);
-    if (document.readyState === 'complete') preloadAll(); else window.addEventListener('load', preloadAll, { once: true });
+    // Zdjęcia kolejnych pomieszczeń ładują się w tle, gdy suwak jest na ekranie i strona już się wczytała
+    if (hasIO) {
+      const pre = new IntersectionObserver(([en]) => {
+        if (!en.isIntersecting) return;
+        pre.disconnect();
+        const go = () => tabs.forEach((t) => { preload(t.dataset.after); preload(t.dataset.before); });
+        if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+      });
+      pre.observe(baSlider);
+    }
   }
 
   // ===== Inne realizacje: strzałki przewijania =====
@@ -257,28 +264,31 @@ document.addEventListener('DOMContentLoaded', () => {
     const img = document.createElement('img');
     img.alt = '';
     fig.prepend(img);
+    // list — zdjęcia widoczne w chwili otwarcia (kuchnia z galerii jest ukryta na komputerze, bo stoi w hero)
+    let list = shots;
     let idx = 0;
     const show = (i) => {
-      idx = (i + shots.length) % shots.length;
-      const s = shots[idx];
+      idx = (i + list.length) % list.length;
+      const s = list[idx];
       img.src = s.dataset.full || s.currentSrc || s.src;
       img.alt = s.alt;
       cap.textContent = s.closest('figure').querySelector('figcaption')?.textContent || s.alt;
     };
-    const open = (i) => {
-      show(i);
+    const open = (shot) => {
+      list = shots.filter((s) => s.closest('figure').getClientRects().length > 0);
+      show(Math.max(0, list.indexOf(shot)));
       document.documentElement.classList.add('lb-open');
       lb.showModal();
     };
     lb.addEventListener('close', () => document.documentElement.classList.remove('lb-open'));
     // Na każde zdjęcie nakładamy przezroczysty przycisk — działa myszką, palcem i klawiaturą
-    shots.forEach((s, i) => {
+    shots.forEach((s) => {
       const f = s.closest('figure');
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'photo__zoom';
       btn.setAttribute('aria-label', 'Powiększ zdjęcie: ' + s.alt);
-      btn.addEventListener('click', () => open(i));
+      btn.addEventListener('click', () => open(s));
       f.classList.add('is-zoomable');
       f.append(btn);
     });

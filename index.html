@@ -119,23 +119,10 @@
       </div>
       <a class="rating-chip" href="#opinie"><span class="stars" aria-hidden="true">★★★★★</span><span><b>5,0/5</b> · 10&nbsp;opinii na Oferteo</span></a>
     </div>
-    <!-- Porównanie przed/po od razu na pierwszym ekranie. Zdjęcia *-przed / *-po są wyrównane do tego samego kadru. -->
+    <!-- Na telefonie i tablecie zdjęcie jest ukryte (kuchnia jest w galerii w „Realizacjach”).
+         <source> z pustym obrazkiem sprawia, że telefon w ogóle go nie pobiera. -->
     <div class="hero__media">
-      <div class="ba-block">
-        <div class="ba-tabs" role="tablist" aria-label="Przed i po remoncie — wybierz pomieszczenie">
-          <button class="ba-tab" id="ba-tab-1" type="button" role="tab" aria-selected="true" tabindex="0" aria-controls="ba-slider" data-before="images/realizacje/przedpokoj-przed.webp" data-after="images/realizacje/przedpokoj-po.webp" data-w="620" data-h="930" data-alt-before="Przedpokój przed remontem: stare drzwi wejściowe i niebieskie ściany" data-alt-after="Przedpokój po remoncie: nowe drzwi, gładkie ściany i panele">Przedpokój</button>
-          <button class="ba-tab" id="ba-tab-2" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ba-slider" data-before="images/realizacje/lazienka-przed.webp" data-after="images/realizacje/lazienka-po.webp" data-w="448" data-h="672" data-alt-before="Łazienka przed remontem: wanna i stara wnęka" data-alt-after="Łazienka po remoncie: kabina prysznicowa, półki we wnęce i zabudowa pralki">Łazienka</button>
-          <button class="ba-tab" id="ba-tab-3" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ba-slider" data-before="images/realizacje/kuchnia-przed.webp" data-after="images/realizacje/kuchnia-po.webp" data-w="676" data-h="1014" data-alt-before="Kuchnia w trakcie remontu" data-alt-after="Kuchnia po remoncie: zabudowa w kolorze drewna i grafitu">Kuchnia</button>
-        </div>
-        <figure class="photo ba-slider" id="ba-slider" role="tabpanel" aria-labelledby="ba-tab-1">
-          <div class="ba-layer ba-after"><img src="images/realizacje/przedpokoj-po.webp" alt="Przedpokój po remoncie: nowe drzwi, gładkie ściany i panele" width="620" height="930" fetchpriority="high"></div>
-          <div class="ba-layer ba-before"><img src="images/realizacje/przedpokoj-przed.webp" alt="Przedpokój przed remontem: stare drzwi wejściowe i niebieskie ściany" width="620" height="930"></div>
-          <span class="ba-line" aria-hidden="true"><span class="ba-knob"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></span>
-          <input class="ba-range" type="range" min="0" max="100" step="5" value="50" aria-label="Porównanie: przesuń, aby zobaczyć stan przed i po remoncie">
-          <b class="tag tag--l">PRZED</b><b class="tag tag--r">PO</b>
-          <span class="ba-hint" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>Przesuń, aby porównać</span>
-        </figure>
-      </div>
+      <figure class="photo"><picture><source media="(max-width: 999px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="images/realizacje/kuchnia.webp" alt="Kuchnia po remoncie: zabudowa w kolorze drewna i grafitu" width="670" height="1191" fetchpriority="high"></picture><figcaption>Kuchnia po remoncie</figcaption></figure>
     </div>
   </div>
 </section>
@@ -155,16 +142,37 @@
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Realizacje</span>
-      <h2>Gotowe wnętrza</h2>
-      <p class="lead">Mieszkania po naszych remontach. Kliknij zdjęcie, żeby je powiększyć.</p>
+      <h2>Przed i&nbsp;po</h2>
+      <p class="lead">To samo miejsce przed remontem i&nbsp;po nim. Przesuń suwak, żeby porównać.</p>
     </div>
-    <!-- Kliknięcie w zdjęcie otwiera je na pełnym ekranie. Pierwsze zdjęcie jest duże (gallery__big). -->
-    <div class="gallery">
-      <figure class="photo gallery__big reveal"><img src="images/realizacje/kuchnia.webp" alt="Kuchnia po remoncie: zabudowa w kolorze drewna i grafitu" width="670" height="1191" loading="lazy" style="object-position:50% 46%"><figcaption>Kuchnia</figcaption></figure>
-      <figure class="photo reveal"><img src="images/realizacje/lazienka.webp" alt="Łazienka po remoncie: płytki w marmurowy wzór i kabina prysznicowa" width="688" height="1223" loading="lazy" style="object-position:50% 45%"><figcaption>Łazienka</figcaption></figure>
-      <figure class="photo reveal"><img src="images/realizacje/pokoj.webp" alt="Pokój po remoncie: gładzie, panele i nowe oświetlenie" width="720" height="1280" loading="lazy" style="object-position:50% 35%"><figcaption>Pokój</figcaption></figure>
-      <figure class="photo reveal"><img src="images/realizacje/pokoj-cegla.webp" alt="Pokój z odnowioną cegłą i grzejnikiem kolumnowym" width="720" height="960" loading="lazy" style="object-position:50% 30%"><figcaption>Pokój z&nbsp;cegłą</figcaption></figure>
-      <figure class="photo reveal"><img src="images/realizacje/korytarz.webp" alt="Korytarz po remoncie: gładzie, nowe drzwi i panele" width="720" height="940" loading="lazy" style="object-position:50% 55%"><figcaption>Korytarz</figcaption></figure>
+    <div class="works">
+      <div class="ba-block reveal">
+        <div class="ba-tabs" role="tablist" aria-label="Wybierz pomieszczenie">
+          <button class="ba-tab" id="ba-tab-1" type="button" role="tab" aria-selected="true" tabindex="0" aria-controls="ba-slider" data-before="images/realizacje/przedpokoj-przed.webp" data-after="images/realizacje/przedpokoj-po.webp" data-w="620" data-h="930" data-alt-before="Przedpokój przed remontem: stare drzwi wejściowe i niebieskie ściany" data-alt-after="Przedpokój po remoncie: nowe drzwi, gładkie ściany i panele">Przedpokój</button>
+          <button class="ba-tab" id="ba-tab-2" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ba-slider" data-before="images/realizacje/lazienka-przed.webp" data-after="images/realizacje/lazienka-po.webp" data-w="448" data-h="672" data-alt-before="Łazienka przed remontem: wanna i stara wnęka" data-alt-after="Łazienka po remoncie: kabina prysznicowa, półki we wnęce i zabudowa pralki">Łazienka</button>
+          <button class="ba-tab" id="ba-tab-3" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ba-slider" data-before="images/realizacje/kuchnia-przed.webp" data-after="images/realizacje/kuchnia-po.webp" data-w="676" data-h="1014" data-alt-before="Kuchnia w trakcie remontu" data-alt-after="Kuchnia po remoncie: zabudowa w kolorze drewna i grafitu">Kuchnia</button>
+        </div>
+        <!-- Zdjęcia przed/po są wyrównane do tego samego kadru (pliki *-przed / *-po w images/realizacje). -->
+        <figure class="photo ba-slider" id="ba-slider" role="tabpanel" aria-labelledby="ba-tab-1">
+          <div class="ba-layer ba-after"><img src="images/realizacje/przedpokoj-po.webp" alt="Przedpokój po remoncie: nowe drzwi, gładkie ściany i panele" width="620" height="930" loading="lazy"></div>
+          <div class="ba-layer ba-before"><img src="images/realizacje/przedpokoj-przed.webp" alt="Przedpokój przed remontem: stare drzwi wejściowe i niebieskie ściany" width="620" height="930" loading="lazy"></div>
+          <span class="ba-line" aria-hidden="true"><span class="ba-knob"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></span>
+          <input class="ba-range" type="range" min="0" max="100" step="5" value="50" aria-label="Porównanie: przesuń, aby zobaczyć stan przed i po remoncie">
+          <b class="tag tag--l">PRZED</b><b class="tag tag--r">PO</b>
+          <span class="ba-hint" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>Przesuń, aby porównać</span>
+        </figure>
+      </div>
+      <div class="works__side">
+        <h3 class="works__title reveal">Gotowe wnętrza</h3>
+        <!-- Kliknięcie w zdjęcie otwiera je na pełnym ekranie. Kuchnia (gallery__big) jest widoczna na telefonie i tablecie; na komputerze jest w hero. -->
+        <div class="gallery">
+          <figure class="photo gallery__big reveal"><img src="images/realizacje/kuchnia.webp" alt="Kuchnia po remoncie: zabudowa w kolorze drewna i grafitu" width="670" height="1191" loading="lazy" style="object-position:50% 46%"><figcaption>Kuchnia</figcaption></figure>
+          <figure class="photo reveal"><img src="images/realizacje/lazienka.webp" alt="Łazienka po remoncie: płytki w marmurowy wzór i kabina prysznicowa" width="688" height="1223" loading="lazy" style="object-position:50% 45%"><figcaption>Łazienka</figcaption></figure>
+          <figure class="photo reveal"><img src="images/realizacje/pokoj.webp" alt="Pokój po remoncie: gładzie, panele i nowe oświetlenie" width="720" height="1280" loading="lazy" style="object-position:50% 35%"><figcaption>Pokój</figcaption></figure>
+          <figure class="photo reveal"><img src="images/realizacje/pokoj-cegla.webp" alt="Pokój z odnowioną cegłą i grzejnikiem kolumnowym" width="720" height="960" loading="lazy" style="object-position:50% 30%"><figcaption>Pokój z&nbsp;cegłą</figcaption></figure>
+          <figure class="photo reveal"><img src="images/realizacje/korytarz.webp" alt="Korytarz po remoncie: gładzie, nowe drzwi i panele" width="720" height="940" loading="lazy" style="object-position:50% 55%"><figcaption>Korytarz</figcaption></figure>
+        </div>
+      </div>
     </div>
     <div class="others reveal">
       <div class="others__head">
@@ -274,7 +282,7 @@
         <li>Projekt z&nbsp;wizualizacjami i&nbsp;zestawieniem wykończeń</li>
         <li>Pomoc w&nbsp;wyborze materiałów, zamówienia i&nbsp;dostawa na budowę</li>
       </ul>
-      <div class="owner"><img class="owner__img" src="images/aleksandr-avatar.webp" alt="Aleksandr — właściciel Perfect Fix Remont" width="64" height="64" loading="lazy"><div><b>Aleksandr</b><small>Właściciel · +48&nbsp;723&nbsp;592&nbsp;087</small></div></div>
+      <div class="owner reveal"><img class="owner__img" src="images/aleksandr-avatar.webp" alt="Aleksandr — właściciel Perfect Fix Remont" width="64" height="64" loading="lazy"><div><b>Aleksandr</b><small>Właściciel · +48&nbsp;723&nbsp;592&nbsp;087</small></div></div>
     </div>
     <div class="about__media reveal">
       <figure class="photo"><img src="images/aleksandr.webp" alt="Aleksandr — właściciel Perfect Fix Remont" width="853" height="1066" loading="lazy"><figcaption>Aleksandr · właściciel</figcaption></figure>
