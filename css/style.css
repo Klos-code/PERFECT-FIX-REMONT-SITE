@@ -270,6 +270,9 @@ body.menu-open{overflow:hidden}
 .contact-card__btns{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:22px}
 .contact-card__msg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .contact-card__msg .btn{padding:0 12px;gap:8px}
+.contact-card__mail{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-weight:600;font-size:14.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px;overflow-wrap:anywhere;transition:border-color .2s}
+.contact-card__mail:hover{border-color:var(--accent)}
+.contact-card__mail svg{width:18px;height:18px;flex:none;color:var(--accent)}
 .contact-card__prep{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);text-align:left}
 .contact-card__prep>p{font-weight:600;font-size:14px}
 .contact-card__prep .checklist{margin-top:12px;gap:9px}
