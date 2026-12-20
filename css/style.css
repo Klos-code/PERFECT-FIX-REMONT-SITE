@@ -167,6 +167,33 @@ body.menu-open{overflow:hidden}
 .step h3{font-size:16.5px;font-weight:700;margin:2px 0 4px}
 .step p{font-size:14px;color:var(--steel-300)}
 
+/* ---------- Projektowanie ---------- */
+/* Na telefonie: nagłówek → rzut → lista; na komputerze tekst po lewej, rzut po prawej */
+.design{display:grid}
+.design__text{display:contents}
+.design__plan{order:1;margin-top:24px;padding:18px 12px 12px;border-radius:var(--radius-lg);border:1px solid var(--line);background:linear-gradient(rgba(127,140,155,.1) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,rgba(127,140,155,.1) 1px,transparent 1px) 0 0/20px 20px,var(--bg)}
+.design__title{order:2;font-size:18px;font-weight:800;margin:30px 0 14px}
+.design__list{order:3;list-style:none;counter-reset:d;display:grid;gap:10px}
+.design__cta{order:4}
+.design__list li{counter-increment:d;display:grid;grid-template-columns:30px 1fr;column-gap:10px;align-content:start;padding:14px 16px;border-radius:var(--radius);background:var(--bg);border:1px solid var(--line)}
+.design__list li::before{content:counter(d,decimal-leading-zero);grid-row:span 2;font:800 14px/1.45 var(--font-head);color:var(--accent-text)}
+.design__list b{font:700 15.5px/1.35 var(--font-head)}
+.design__list span{font-size:14px;line-height:1.45;color:var(--muted);margin-top:3px}
+.design__cta{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.design__cta p{font-size:14px;color:var(--muted)}
+.design__plan figcaption{margin-top:8px;font-size:12.5px;color:var(--muted);text-align:center}
+.plan{display:block;width:100%;height:auto}
+.plan path,.plan circle,.plan ellipse{fill:none;stroke-linejoin:miter}
+.plan .pl-wall path{stroke:var(--ink);stroke-width:6}
+.plan .pl-wall--in path{stroke-width:4}
+.plan .pl-thin path,.plan .pl-fix>*{stroke:#7E8A99;stroke-width:1.4}
+.plan .pl-door path{stroke:var(--accent);stroke-width:1.6}
+.plan text{font:700 10.5px var(--font-head);letter-spacing:.08em;fill:var(--ink)}
+.plan .pl-m{font-weight:500;font-size:10px;letter-spacing:.02em;fill:var(--muted)}
+.svc__more{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:5px 0 3px;font:700 14px var(--font-head);color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent)}
+.svc__more span{transition:transform .3s var(--ease-out)}
+.svc__more:hover span{transform:translateX(4px)}
+
 /* ---------- Realizacje ---------- */
 .works{margin-top:26px}
 .ba-tabs{display:flex;gap:4px;padding:4px;margin-bottom:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
@@ -375,6 +402,15 @@ body.menu-open{overflow:hidden}
 :where(.js) .rev-score .stars{background:linear-gradient(90deg,var(--star) 50%,#D9DEE4 50%) 100% 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position 1.2s var(--ease-out) .4s}
 .rev-score.is-in .stars{background-position:0 0}
 
+/* Rzut w „Projektowaniu” — najpierw ściany, potem meble i drzwi, na końcu podpisy */
+:where(.js) .design__plan path{stroke-dasharray:1;stroke-dashoffset:1}
+.design__plan.is-in .pl-wall path{animation:draw 1.8s var(--ease-out) .3s forwards}
+.design__plan.is-in .pl-thin path{animation:draw 1.6s var(--ease-out) 1.1s forwards}
+.design__plan.is-in .pl-door path{animation:draw 1s var(--ease-out) 1.7s forwards}
+:where(.js) .design__plan .pl-fix,:where(.js) .design__plan .pl-text{opacity:0;transition:opacity .9s ease}
+.design__plan.is-in .pl-fix{opacity:1;transition-delay:2s}
+.design__plan.is-in .pl-text{opacity:1;transition-delay:2.2s}
+
 /* Dolny pasek — schowany, dopóki widać przyciski w hero */
 :where(.js) .bar{transform:translateY(110%)}
 .bar.is-visible{transform:none}
@@ -384,7 +420,8 @@ body.menu-open{overflow:hidden}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .reveal,.hero__text>*,.hero__media,.stagger>*,.others .strip__item,.hero h1 .ln>span,.plan-text{opacity:1!important;transform:none!important;clip-path:none!important}
-  .hero__plan path,.svc .svc__ic path{stroke-dashoffset:0!important}
+  .hero__plan path,.svc .svc__ic path,.design__plan path{stroke-dashoffset:0!important}
+  .design__plan .pl-fix,.design__plan .pl-text{opacity:1!important}
   .hero h1 em{color:var(--accent)!important}
   .rev-score .stars{background-position:0 0!important}
 }
@@ -398,6 +435,10 @@ body.menu-open{overflow:hidden}
   .stat,.stat:nth-child(even),.stat:nth-child(n+3){padding:14px 18px;border-top:0;border-left:1px solid var(--line)}
   .stat:first-child{padding-left:0;border-left:0}
   .services{grid-template-columns:1fr 1fr}
+  .design__list{grid-template-columns:1fr 1fr}
+  .design__cta{flex-direction:row;align-items:center;gap:22px}
+  .design__cta p{max-width:300px}
+  .design__plan{padding:24px 20px 14px}
   .ba-block{max-width:480px;margin:0 auto}
   .gallery{grid-template-columns:repeat(3,1fr)}
   .about{display:grid;grid-template-columns:1fr .8fr;gap:36px;align-items:center}
@@ -426,7 +467,8 @@ body.menu-open{overflow:hidden}
   .brand img{width:42px;height:44px}
   .brand b{font-size:17px}
   .nav{display:flex;gap:28px}
-  .nav a{font-weight:500;font-size:15px;text-decoration:none;color:#D5DBE2;position:relative;padding:6px 0}
+  .nav a{font-weight:500;font-size:15px;text-decoration:none;color:#D5DBE2;position:relative;padding:6px 0;white-space:nowrap}
+  .brand,.header__cta{white-space:nowrap}
   .nav a:hover{color:#fff}
   .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .2s}
   .nav a:hover::after{transform:scaleX(1)}
@@ -484,6 +526,11 @@ body.menu-open{overflow:hidden}
 
   .about{grid-template-columns:1fr 1fr;gap:64px}
 
+  .design{grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .design__text{display:block}
+  .design__plan{margin-top:0;padding:28px 24px 16px}
+  .design__title{font-size:20px;margin-top:34px}
+
   .area{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
   .cities{margin-top:0}
 
@@ -501,6 +548,14 @@ body.menu-open{overflow:hidden}
 @media (max-width:999px){
   .contact__list,.hero__media{display:none}
 }
+/* Wąski komputer (1000–1179 px): sześć pozycji menu + telefon się nie mieszczą — numer zwija się do ikony
+   (numer zostaje w kodzie, więc czytnik ekranu nadal go odczyta) */
+@media (min-width:1000px) and (max-width:1179px){
+  .nav{gap:20px}
+  .nav a{font-size:14.5px}
+  .header__phone{font-size:0;gap:0;width:44px;height:44px;justify-content:center;margin-right:4px;border:1px solid rgba(127,140,155,.35);border-radius:12px;transition:border-color .2s}
+  .header__phone:hover{border-color:var(--accent)}
+}
 /* Telefon: duże zdjęcie Aleksandra pod nagłówkiem sekcji, karta z imieniem na zdjęciu */
 @media (max-width:639px){
   .about{display:grid}
@@ -512,4 +567,8 @@ body.menu-open{overflow:hidden}
   .about .owner{--d:.2s;grid-row:2;grid-column:1;align-self:end;position:relative;z-index:1;margin:0 12px 12px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:rgba(255,255,255,.7);box-shadow:0 12px 30px -14px rgba(0,0,0,.5)}
   .about .owner__img{display:none}
   .about .checklist{grid-row:3}
+  /* Rzut jest tu węższy — podpisy większe, żeby dało się je przeczytać */
+  .design__plan{padding:14px 8px 10px}
+  .plan text{font-size:13px;letter-spacing:.03em}
+  .plan .pl-m{font-size:12px;letter-spacing:0}
 }
