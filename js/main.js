@@ -225,9 +225,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const strip = document.querySelector('.strip');
   if (strip) {
     const btns = document.querySelectorAll('.others__btn');
+    const nav = document.querySelector('.others__nav');
     const update = () => {
       const max = strip.scrollWidth - strip.clientWidth - 2;
       btns.forEach((b) => { b.disabled = +b.dataset.dir < 0 ? strip.scrollLeft <= 2 : strip.scrollLeft >= max; });
+      // Gdy wszystkie zdjęcia mieszczą się w rzędzie, strzałki i zatrzymanie klawiatury na pasku są zbędne
+      const fits = max <= 0;
+      if (nav) nav.classList.toggle('is-off', fits);
+      if (fits) strip.removeAttribute('tabindex'); else strip.setAttribute('tabindex', '0');
     };
     btns.forEach((b) => b.addEventListener('click', () => {
       strip.scrollBy({ left: +b.dataset.dir * strip.clientWidth * 0.8, behavior: reduceMotion ? 'auto' : 'smooth' });

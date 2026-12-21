@@ -513,6 +513,7 @@ body.menu-open{overflow:hidden}
   .gallery .gallery__big{display:none}
   .others{margin-top:56px}
   .others__nav{display:flex}
+  .others__nav.is-off{display:none}
   /* Bez scroll-behavior:smooth — strzałki przewijają płynnie przez JS, a płynne „dociąganie” po załadowaniu
      Chrome bierze za przewinięcie przez użytkownika i przestaje mierzyć LCP (PageSpeed pokazywał błąd) */
   .strip{--h:340px;gap:16px;margin:0;padding:0 0 6px;scroll-padding-inline:0}
