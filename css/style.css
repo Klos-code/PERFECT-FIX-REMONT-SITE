@@ -201,6 +201,14 @@ body.menu-open{overflow:hidden}
 .project__photo{aspect-ratio:4/5;border-radius:0}
 .project__count{position:absolute;right:10px;bottom:10px;z-index:1;display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:6px;background:rgba(30,38,49,.75);color:#fff;font:600 12px/1 var(--font-body);pointer-events:none}
 .project__count svg{width:14px;height:14px}
+.project__count[hidden]{display:none}
+/* Przełącznik „Realizacja | Projekt 3D” (dodaje JS, gdy karta ma wizualizacje); wizualizacja płynnie przykrywa zdjęcie */
+.photo .project__alt{position:absolute;inset:0;opacity:0;transition:opacity .5s ease,transform 1.2s var(--ease-out)}
+.project__photo.is-3d .project__alt{opacity:1}
+.project__view{position:absolute;left:10px;top:10px;z-index:3;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(22,28,36,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.project__view button{min-height:30px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:rgba(255,255,255,.88);font:600 12px/1 var(--font-head);cursor:pointer;transition:background .25s,color .25s}
+.project__view button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+@media (hover:hover){.project__view button[aria-pressed="false"]:hover{background:rgba(255,255,255,.14);color:#fff}}
 .project__body{display:flex;flex-direction:column;flex:1;padding:14px 16px 2px}
 .project__meta{font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--accent-text)}
 /* Tytuł zawsze na dwie linie — zamknięte karty mają równą wysokość */

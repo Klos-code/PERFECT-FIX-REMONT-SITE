@@ -149,11 +149,12 @@
       <p class="lead">Wybrane mieszkania i&nbsp;łazienki z&nbsp;Katowic i&nbsp;okolic. Pod każdym zdjęciem znajdziesz krótki opis zakresu prac.</p>
     </div>
     <!-- Każda realizacja to karta: zdjęcie (kliknięcie otwiera podgląd), metraż i miasto, tytuł i rozwijany opis.
-         Dodatkowe zdjęcia albo wizualizacje 3D: <img> w <template> wewnątrz <figure> — pojawią się w podglądzie po kolei, a licznik na zdjęciu pokaże ich liczbę.
+         Dodatkowe zdjęcia: <img> w <template data-set="photos"> wewnątrz <figure>; wizualizacje: <template data-set="3d"> — wtedy na zdjęciu
+         pojawia się przełącznik „Realizacja | Projekt 3D”. Pliki z <template> ładują się dopiero po kliknięciu. Licznik zdjęć rysuje JS.
          Telefon i tablet: karty przewijane w bok; komputer: siatka 3 kolumny (sypialnia zajmuje dwie). -->
     <div class="projects reveal stagger">
       <article class="project">
-        <figure class="photo project__photo"><img src="images/realizacje/salon-jadalnia.webp" alt="Salon z jadalnią w stylu neoklasycznym: granatowe ściany ze sztukaterią, kryształowe żyrandole, kominek z telewizorem i podłoga w jodełkę" width="960" height="1280" loading="lazy" style="object-position:50% 50%"></figure>
+        <figure class="photo project__photo"><img src="images/realizacje/salon-jadalnia.webp" alt="Salon z jadalnią w stylu neoklasycznym: granatowe ściany ze sztukaterią, kryształowe żyrandole, kominek z telewizorem i podłoga w jodełkę" width="960" height="1280" loading="lazy" style="object-position:50% 50%"><template data-set="3d"><img src="images/projekty/salon-1.webp" alt="Projekt 3D salonu z jadalnią: kominek z telewizorem, granatowa ściana ze sztukaterią i żyrandole nad stołem" width="1500" height="1000" style="object-position:35% 50%"><img src="images/projekty/salon-2.webp" alt="Projekt 3D jadalni: nakryty stół, granatowe krzesła i salon z sofami w tle" width="1500" height="1000"><img src="images/projekty/salon-3.webp" alt="Projekt 3D jadalni i salonu z granatowymi ścianami i żyrandolami nad stołem" width="1500" height="1000"><img src="images/projekty/salon-4.webp" alt="Projekt 3D salonu: sofa na tle zabudowy kuchennej z kamiennym panelem" width="1500" height="1000"></template></figure>
         <div class="project__body">
           <p class="project__meta">120&nbsp;m²<span aria-hidden="true"> · </span>Katowice</p>
           <h3>Salon z&nbsp;jadalnią w&nbsp;stylu neoklasycznym</h3>
@@ -164,7 +165,7 @@
         </div>
       </article>
       <article class="project">
-        <figure class="photo project__photo"><img src="images/realizacje/kuchnia-wyspa.webp" alt="Kuchnia z wyspą połączona z salonem: grafitowa zabudowa z drewnianymi frontami" width="960" height="1280" loading="lazy" style="object-position:50% 60%"></figure>
+        <figure class="photo project__photo"><img src="images/realizacje/kuchnia-wyspa.webp" alt="Kuchnia z wyspą połączona z salonem: grafitowa zabudowa z drewnianymi frontami" width="960" height="1280" loading="lazy" style="object-position:50% 60%"><template data-set="3d"><img src="images/projekty/kuchnia-wyspa-1.webp" alt="Projekt 3D kuchni z wyspą połączonej z salonem: szara sofa, grafitowa zabudowa z drewnianymi frontami i lampy nad wyspą" width="1500" height="1000" style="object-position:62% 50%"><img src="images/projekty/kuchnia-wyspa-2.webp" alt="Projekt 3D: widok od strony wyspy na salon z telewizorem" width="1500" height="1000"><img src="images/projekty/kuchnia-wyspa-3.webp" alt="Projekt 3D: wyspa kuchenna z hokerami i salon z szarą sofą" width="1500" height="1000"><img src="images/projekty/kuchnia-wyspa-4.webp" alt="Projekt 3D: kuchnia z wyspą, zabudowa z lodówką i strefa wypoczynku" width="1500" height="1000"><img src="images/projekty/kuchnia-wyspa-5.webp" alt="Projekt 3D salonu: ściana telewizyjna z panelem w kolorze betonu i podświetlanymi regałami" width="1500" height="1000"></template></figure>
         <div class="project__body">
           <p class="project__meta">108&nbsp;m²<span aria-hidden="true"> · </span>Katowice</p>
           <h3>Nowoczesne mieszkanie dla rodziny</h3>
@@ -186,7 +187,7 @@
         </div>
       </article>
       <article class="project">
-        <figure class="photo project__photo"><img src="images/realizacje/kuchnia-salon.webp" alt="Kuchnia w drewnianej zabudowie otwarta na salon, z linią światła LED w suficie podwieszanym" width="720" height="1280" loading="lazy" style="object-position:50% 55%"><span class="project__count" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>2</span><template><img src="images/realizacje/lazienka-prysznic.webp" alt="Łazienka z prysznicem, płytkami wielkoformatowymi, złotą armaturą podtynkową i podświetlanym lustrem" width="720" height="1280"></template></figure>
+        <figure class="photo project__photo"><img src="images/realizacje/kuchnia-salon.webp" alt="Kuchnia w drewnianej zabudowie otwarta na salon, z linią światła LED w suficie podwieszanym" width="720" height="1280" loading="lazy" style="object-position:50% 55%"><template data-set="photos"><img src="images/realizacje/lazienka-prysznic.webp" alt="Łazienka z prysznicem, płytkami wielkoformatowymi, złotą armaturą podtynkową i podświetlanym lustrem" width="720" height="1280"></template></figure>
         <div class="project__body">
           <p class="project__meta">55&nbsp;m²<span aria-hidden="true"> · </span>Mysłowice</p>
           <h3>Mieszkanie wykończone pod klucz</h3>
@@ -197,7 +198,7 @@
         </div>
       </article>
       <article class="project project--wide">
-        <figure class="photo project__photo"><img src="images/realizacje/sypialnia.webp" alt="Sypialnia w stylu neoklasycznym z fototapetą w liście palmy, podświetlanym sufitem i złotym żyrandolem" width="1280" height="960" loading="lazy" style="object-position:56% 55%"></figure>
+        <figure class="photo project__photo"><img src="images/realizacje/sypialnia.webp" alt="Sypialnia w stylu neoklasycznym z fototapetą w liście palmy, podświetlanym sufitem i złotym żyrandolem" width="1280" height="960" loading="lazy" style="object-position:56% 55%"><template data-set="3d"><img src="images/projekty/sypialnia-1.webp" alt="Projekt 3D sypialni: tapeta w liście palmy, pikowany zagłówek i kryształowy żyrandol" width="1500" height="1000" style="object-position:68% 60%"><img src="images/projekty/sypialnia-2.webp" alt="Projekt 3D sypialni: łóżko z pikowanym zagłówkiem na tle tapety z liśćmi palmy" width="1500" height="1000"><img src="images/projekty/sypialnia-3.webp" alt="Projekt 3D sypialni: łóżko i zabudowa z podświetleniem przy drzwiach" width="1500" height="1000"><img src="images/projekty/sypialnia-4.webp" alt="Projekt 3D sypialni: toaletka, telewizor na ścianie i zasłony przy oknie" width="1500" height="1000"></template></figure>
         <div class="project__body">
           <p class="project__meta">mieszkanie 120&nbsp;m²<span aria-hidden="true"> · </span>Katowice</p>
           <h3>Sypialnia w&nbsp;stylu neoklasycznym</h3>

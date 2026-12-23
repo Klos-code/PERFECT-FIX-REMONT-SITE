@@ -148,8 +148,8 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(fit);
   }
 
-  // ===== Podgląd zdjęć na pełnym ekranie (karty realizacji) =====
-  // Kolejność: zdjęcia kart po kolei; dodatkowe zdjęcia karty (np. wizualizacje 3D) leżą w <template> w jej <figure>
+  // ===== Karty realizacji: podgląd na pełnym ekranie i przełącznik „Realizacja | Projekt 3D” =====
+  // Dodatkowe zdjęcia leżą w <template data-set="photos">, wizualizacje w <template data-set="3d"> — ładują się dopiero na żądanie
   const lb = document.getElementById('lightbox');
   const figs = [...document.querySelectorAll('.project__photo')];
   if (lb && figs.length && typeof lb.showModal === 'function') {
@@ -173,20 +173,63 @@ document.addEventListener('DOMContentLoaded', () => {
       lb.showModal();
     };
     lb.addEventListener('close', () => document.documentElement.classList.remove('lb-open'));
+    const ICON = '<svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>';
+    const fromTpl = (f, set) => { const t = f.querySelector(`template[data-set="${set}"]`); return t ? [...t.content.querySelectorAll('img')] : []; };
     figs.forEach((f) => {
       const title = f.closest('.project').querySelector('h3').textContent.replace(/\s+/g, ' ').trim();
-      const tpl = f.querySelector('template');
-      const imgs = [f.querySelector('img'), ...(tpl ? tpl.content.querySelectorAll('img') : [])];
-      const start = items.length;
-      imgs.forEach((im, k) => items.push({ src: im.getAttribute('src'), alt: im.alt, cap: imgs.length > 1 ? `${title} · ${k + 1}/${imgs.length}` : title }));
+      const main = f.querySelector('img');
+      const photos = [main, ...fromTpl(f, 'photos')];
+      const viz = fromTpl(f, '3d');
+      const num = (k, n) => (n > 1 ? ` ${k + 1}/${n}` : '');
+      const startPhotos = items.length;
+      photos.forEach((im, k) => items.push({ src: im.getAttribute('src'), alt: im.alt, cap: viz.length ? `${title} · Realizacja${num(k, photos.length)}` : title + (photos.length > 1 ? ` ·${num(k, photos.length)}` : '') }));
+      const start3d = items.length;
+      viz.forEach((im, k) => items.push({ src: im.getAttribute('src'), alt: im.alt, cap: `${title} · Projekt 3D${num(k, viz.length)}` }));
+
+      // Licznik zdjęć w rogu (tylko gdy w danym widoku jest ich więcej niż jedno)
+      const badge = document.createElement('span');
+      badge.className = 'project__count';
+      badge.setAttribute('aria-hidden', 'true');
       // Na zdjęcie nakładamy przezroczysty przycisk — działa myszką, palcem i klawiaturą
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'photo__zoom';
-      btn.setAttribute('aria-label', imgs.length > 1 ? `Zobacz zdjęcia (${imgs.length}): ${title}` : `Powiększ zdjęcie: ${title}`);
-      btn.addEventListener('click', () => open(start));
+      let is3d = false;
+      const label = () => {
+        const n = is3d ? viz.length : photos.length;
+        badge.innerHTML = ICON + n;
+        badge.hidden = n < 2;
+        btn.setAttribute('aria-label', is3d ? `Zobacz projekt 3D (${n}): ${title}` : n > 1 ? `Zobacz zdjęcia (${n}): ${title}` : `Powiększ zdjęcie: ${title}`);
+      };
+      btn.addEventListener('click', () => open(is3d ? start3d : startPhotos));
       f.classList.add('is-zoomable');
-      f.append(btn);
+      f.append(badge, btn);
+      label();
+
+      if (viz.length) {
+        const sw = document.createElement('div');
+        sw.className = 'project__view';
+        sw.setAttribute('role', 'group');
+        sw.setAttribute('aria-label', 'Pokaż na zdjęciu');
+        sw.innerHTML = '<button type="button" aria-pressed="true">Realizacja</button><button type="button" aria-pressed="false">Projekt 3D</button>';
+        let alt = null;
+        const apply = () => f.classList.toggle('is-3d', is3d);
+        sw.addEventListener('click', (e) => {
+          const b = e.target.closest('button');
+          if (!b) return;
+          is3d = b === sw.lastElementChild;
+          sw.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+          if (is3d && !alt) {
+            alt = document.importNode(viz[0], false);
+            alt.className = 'project__alt';
+            alt.decoding = 'async';
+            main.after(alt);
+          }
+          if (is3d && !alt.complete) alt.addEventListener('load', apply, { once: true }); else requestAnimationFrame(apply);
+          label();
+        });
+        f.append(sw);
+      }
     });
     lb.querySelector('.lightbox__close').addEventListener('click', () => lb.close());
     lb.querySelector('.lightbox__prev').addEventListener('click', () => show(idx - 1));
