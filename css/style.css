@@ -193,29 +193,42 @@ body.menu-open{overflow:hidden}
 .svc__more:hover span{transform:translateX(4px)}
 
 /* ---------- Realizacje ---------- */
-.works__title{font-size:18px;font-weight:800;margin:34px 0 14px}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
-.gallery .photo{aspect-ratio:1}
-/* Salon: wysoka karta na dwa rzędy (telefon i tablet) */
-.gallery .gallery__big{grid-row:span 2;aspect-ratio:auto}
-.gallery .gallery__big img{position:absolute;inset:0}
-
-
-/* Inne realizacje — jeden rząd przewijany w bok */
-.others{margin-top:40px}
-.others__head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}
-.others .works__title{margin:0 0 4px}
-.others__lead{font-size:14px;color:var(--muted)}
-.others__nav{display:none;gap:8px;flex:none}
-.others__btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,background .2s,opacity .2s}
-.others__btn:hover:not(:disabled){border-color:var(--ink)}
-.others__btn:disabled{opacity:.35;cursor:default}
-.others__btn svg{width:20px;height:20px}
-.strip{--h:240px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;overscroll-behavior-x:contain;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
-.strip::-webkit-scrollbar{display:none}
-.strip:focus-visible{outline-offset:-3px}
-.strip__item{flex:0 0 auto;height:var(--h);aspect-ratio:3/4;scroll-snap-align:start}
-.strip__item--wide{aspect-ratio:4/3}
+/* Realizacje: karty z opisem. Telefon i tablet — rząd przewijany w bok, komputer — siatka.
+   Bez scroll-behavior:smooth: Chrome bierze płynne „dociąganie” za przewinięcie przez użytkownika i przestaje mierzyć LCP */
+.projects{display:flex;align-items:flex-start;gap:12px;margin:26px -20px 0;padding:0 20px 8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:20px;overscroll-behavior-x:contain;scrollbar-width:none}
+.projects::-webkit-scrollbar{display:none}
+.project{flex:0 0 min(82%,330px);scroll-snap-align:start;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden}
+.project__photo{aspect-ratio:4/5;border-radius:0}
+.project__count{position:absolute;right:10px;bottom:10px;z-index:1;display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:6px;background:rgba(30,38,49,.75);color:#fff;font:600 12px/1 var(--font-body);pointer-events:none}
+.project__count svg{width:14px;height:14px}
+.project__body{display:flex;flex-direction:column;flex:1;padding:14px 16px 2px}
+.project__meta{font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--accent-text)}
+/* Tytuł zawsze na dwie linie — zamknięte karty mają równą wysokość */
+.project h3{margin-top:5px;min-height:2.6em;font-size:16.5px;font-weight:700;line-height:1.3}
+/* Rozwijany opis: wyraźny wiersz z „+”, który po otwarciu zmienia się w „−” */
+.project__more{margin-top:10px;border-top:1px solid var(--line)}
+.project__more summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;list-style:none;cursor:pointer;font:600 14px var(--font-head);color:var(--ink);-webkit-tap-highlight-color:transparent}
+.project__more summary::-webkit-details-marker{display:none}
+.project__more summary:focus-visible{outline-offset:-3px;border-radius:8px}
+.project__plus{position:relative;flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);color:var(--ink);transition:background .25s,border-color .25s,color .25s}
+.project__plus::before,.project__plus::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.6px;margin:-.8px 0 0 -5px;border-radius:1px;background:currentColor;transition:transform .35s var(--ease-out)}
+.project__plus::after{transform:rotate(90deg)}
+.project__more[open] .project__plus{background:var(--ink);border-color:var(--ink);color:#fff}
+.project__more[open] .project__plus::after{transform:rotate(0)}
+@media (hover:hover){.project__more summary:hover .project__plus{border-color:var(--accent)}}
+.project__more p{padding:0 0 16px;font-size:14px;line-height:1.6;color:var(--muted)}
+/* Płynne rozwijanie tam, gdzie przeglądarka to umie (Chrome, Edge); w innych opis po prostu się pokazuje */
+@supports (interpolate-size:allow-keywords){
+  .project__more{interpolate-size:allow-keywords}
+  .project__more::details-content{block-size:0;overflow:hidden;transition:block-size .45s var(--ease-out),content-visibility .45s allow-discrete}
+  .project__more[open]::details-content{block-size:auto}
+}
+/* Ostatnia karta — zachęta do kontaktu i link do Instagrama */
+.project--cta{align-self:stretch;justify-content:center;gap:14px;padding:26px 22px;background:var(--navy-800);border-color:var(--navy-800);color:#fff}
+.project--cta h3{min-height:0;margin:0;font-size:21px;font-weight:800;line-height:1.25}
+.project--cta p{font-size:14.5px;color:var(--steel-300)}
+.project--cta .btn{align-self:flex-start}
+.project--cta .link{align-self:flex-start;margin-top:4px;color:#fff}
 .link{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font:700 14.5px var(--font-head);color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:3px}
 
 /* Podgląd zdjęć na pełnym ekranie */
@@ -369,10 +382,6 @@ body.menu-open{overflow:hidden}
 :where(.js) .step:not(:last-child)::after{transform:scaleY(0);transition:transform .9s var(--ease-out);transition-delay:calc(var(--d,0ms) + 350ms)}
 .step.is-in:not(:last-child)::after{transform:none}
 
-/* Inne realizacje — zdjęcia wjeżdżają po kolei */
-:where(.js) .others .strip__item{opacity:0;transform:translateX(28px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);transition-delay:calc(var(--i,0) * 70ms + 200ms)}
-.others.is-in .strip__item{opacity:1;transform:none}
-.others.is-done .strip__item{transition-delay:0ms}
 
 /* Gwiazdki w ocenie — zapalają się po kolei */
 :where(.js) .rev-score .stars{background:linear-gradient(90deg,var(--star) 50%,#D9DEE4 50%) 100% 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position 1.2s var(--ease-out) .4s}
@@ -395,7 +404,7 @@ body.menu-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
-  .reveal,.hero__text>*,.hero__media,.stagger>*,.others .strip__item,.hero h1 .ln>span,.plan-text{opacity:1!important;transform:none!important;clip-path:none!important}
+  .reveal,.hero__text>*,.hero__media,.stagger>*,.hero h1 .ln>span,.plan-text{opacity:1!important;transform:none!important;clip-path:none!important}
   .hero__plan path,.svc .svc__ic path,.design__plan path{stroke-dashoffset:0!important}
   .design__plan .pl-fix,.design__plan .pl-text{opacity:1!important}
   .hero h1 em{color:var(--accent)!important}
@@ -415,13 +424,13 @@ body.menu-open{overflow:hidden}
   .design__cta{flex-direction:row;align-items:center;gap:22px}
   .design__cta p{max-width:300px}
   .design__plan{padding:24px 20px 14px}
-  .gallery{grid-template-columns:repeat(3,1fr)}
   .about{display:grid;grid-template-columns:1fr .8fr;gap:36px;align-items:center}
   .about__media{justify-self:end;width:100%;max-width:440px}
   .about__media .photo{aspect-ratio:4/5;border-radius:22px}
   .about__media img{object-position:center top}
   .about .owner{display:none}
-  .strip{--h:300px;margin:0 -32px;padding:0 32px 6px;scroll-padding-inline:32px}
+  .projects{gap:16px;margin:32px -32px 0;padding:0 32px 8px;scroll-padding-inline:32px}
+  .project{flex-basis:300px}
   .review{flex-basis:46%}
   .reviews{margin:14px -32px 0;padding:0 32px 6px}
   .hero__cta{flex-direction:row}
@@ -481,17 +490,19 @@ body.menu-open{overflow:hidden}
   .step:not(:last-child)::after{left:56px;right:-12px;top:21px;bottom:auto;width:auto;height:2px;transform-origin:left}
   :where(.js) .step:not(:last-child)::after{transform:scaleX(0)}
 
-  .works__title{margin:12px 0 18px;font-size:20px}
-  /* Komputer: cztery pionowe zdjęcia w rzędzie (salon jest na pierwszym ekranie, więc tu go nie ma) */
-  .gallery{grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
-  .gallery .photo{aspect-ratio:3/4}
-  .gallery .gallery__big{display:none}
-  .others{margin-top:56px}
-  .others__nav{display:flex}
-  .others__nav.is-off{display:none}
-  /* Bez scroll-behavior:smooth — strzałki przewijają płynnie przez JS, a płynne „dociąganie” po załadowaniu
-     Chrome bierze za przewinięcie przez użytkownika i przestaje mierzyć LCP (PageSpeed pokazywał błąd) */
-  .strip{--h:340px;gap:16px;margin:0;padding:0 0 6px;scroll-padding-inline:0}
+  /* Siatka 3 kolumny; „dense” wypełnia lukę: 1 2 3 / 4 sypialnia(2) / 6 7 zachęta */
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:row dense;align-items:start;gap:24px;margin:44px 0 0;padding:0;overflow:visible;container-type:inline-size}
+  .project--wide{grid-column:span 2}
+  .project__photo{aspect-ratio:5/6}
+  .project--wide .project__photo{aspect-ratio:2.05}
+  /* Zdjęcia w jednym rzędzie mają tę samą wysokość, także w szerokiej karcie */
+  @supports (height:1cqi){
+    .project__photo,.project--wide .project__photo{aspect-ratio:auto;height:calc((100cqi - 48px) / 3 * 1.15)}
+  }
+  .project__body{padding:18px 20px 4px}
+  .project h3{font-size:18px}
+  .project--cta{padding:32px 30px}
+  .project--cta h3{font-size:24px}
 
   .reviews-grid{display:grid;grid-template-columns:340px 1fr;gap:40px;align-items:start;margin-top:44px}
   .reviews-grid .rev-score{margin-top:0;flex-direction:column;align-items:stretch;padding:30px}

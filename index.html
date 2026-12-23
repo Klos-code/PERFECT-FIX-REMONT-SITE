@@ -146,34 +146,97 @@
     <div class="section-head reveal">
       <span class="eyebrow">Realizacje</span>
       <h2>Gotowe wnętrza</h2>
-      <p class="lead">Wnętrza, które wykończyliśmy. Kliknij zdjęcie, żeby je powiększyć.</p>
+      <p class="lead">Wybrane mieszkania i&nbsp;łazienki z&nbsp;Katowic i&nbsp;okolic. Pod każdym zdjęciem znajdziesz krótki opis zakresu prac.</p>
     </div>
-    <!-- Kliknięcie w zdjęcie otwiera je na pełnym ekranie. Salon z jadalnią (gallery__big) jest widoczny na telefonie i tablecie; na komputerze jest w hero. -->
-    <div class="gallery">
-      <figure class="photo gallery__big reveal"><img src="images/realizacje/salon-jadalnia.webp" alt="Salon z jadalnią po wykończeniu: granatowe ściany ze sztukaterią, kryształowe żyrandole i podłoga w jodełkę" width="960" height="1280" loading="lazy" style="object-position:58% 50%"><figcaption>Salon z&nbsp;jadalnią</figcaption></figure>
-      <figure class="photo reveal"><img src="images/realizacje/kuchnia-wyspa.webp" alt="Kuchnia z wyspą: grafitowa zabudowa z drewnianymi frontami, otwarta na salon" width="960" height="1280" loading="lazy" style="object-position:50% 58%"><figcaption>Kuchnia z&nbsp;wyspą</figcaption></figure>
-      <figure class="photo reveal"><img src="images/realizacje/lazienka-wanna.webp" alt="Łazienka z wanną: jasne płytki, złota armatura, podświetlane lustro i listwa LED przy podłodze" width="720" height="1280" loading="lazy" style="object-position:50% 52%"><figcaption>Łazienka z&nbsp;wanną</figcaption></figure>
-      <figure class="photo reveal"><img src="images/realizacje/kuchnia-salon.webp" alt="Kuchnia w drewnianej zabudowie otwarta na salon, z linią światła LED w suficie" width="720" height="1280" loading="lazy" style="object-position:50% 52%"><figcaption>Kuchnia z&nbsp;salonem</figcaption></figure>
-      <figure class="photo reveal"><img src="images/realizacje/lazienka-prysznic.webp" alt="Łazienka z prysznicem za szkłem, złotą armaturą i podświetlanym lustrem" width="720" height="1280" loading="lazy" style="object-position:50% 50%"><figcaption>Łazienka z&nbsp;prysznicem</figcaption></figure>
-    </div>
-    <div class="others reveal">
-      <div class="others__head">
-        <div>
-          <h3 class="works__title">Inne realizacje</h3>
-          <p class="others__lead">Kompleksowe wykończenia z&nbsp;innych obiektów.</p>
+    <!-- Każda realizacja to karta: zdjęcie (kliknięcie otwiera podgląd), metraż i miasto, tytuł i rozwijany opis.
+         Dodatkowe zdjęcia albo wizualizacje 3D: <img> w <template> wewnątrz <figure> — pojawią się w podglądzie po kolei, a licznik na zdjęciu pokaże ich liczbę.
+         Telefon i tablet: karty przewijane w bok; komputer: siatka 3 kolumny (sypialnia zajmuje dwie). -->
+    <div class="projects reveal stagger">
+      <article class="project">
+        <figure class="photo project__photo"><img src="images/realizacje/salon-jadalnia.webp" alt="Salon z jadalnią w stylu neoklasycznym: granatowe ściany ze sztukaterią, kryształowe żyrandole, kominek z telewizorem i podłoga w jodełkę" width="960" height="1280" loading="lazy" style="object-position:50% 50%"></figure>
+        <div class="project__body">
+          <p class="project__meta">120&nbsp;m²<span aria-hidden="true"> · </span>Katowice</p>
+          <h3>Salon z&nbsp;jadalnią w&nbsp;stylu neoklasycznym</h3>
+          <details class="project__more">
+            <summary>Opis realizacji<span class="project__plus" aria-hidden="true"></span></summary>
+            <p>Projekt wnętrz i&nbsp;kompleksowe wykończenie mieszkania w&nbsp;stanie deweloperskim. Wielopoziomowe sufity, malowanie ścian, naturalny kamień i&nbsp;dekoracyjny kominek z&nbsp;telewizorem tworzą elegancką przestrzeń w&nbsp;stylu neoklasycznym.</p>
+          </details>
         </div>
-        <div class="others__nav">
-          <button class="others__btn" type="button" data-dir="-1" aria-label="Poprzednie zdjęcia"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-          <button class="others__btn" type="button" data-dir="1" aria-label="Następne zdjęcia"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      </article>
+      <article class="project">
+        <figure class="photo project__photo"><img src="images/realizacje/kuchnia-wyspa.webp" alt="Kuchnia z wyspą połączona z salonem: grafitowa zabudowa z drewnianymi frontami" width="960" height="1280" loading="lazy" style="object-position:50% 60%"></figure>
+        <div class="project__body">
+          <p class="project__meta">108&nbsp;m²<span aria-hidden="true"> · </span>Katowice</p>
+          <h3>Nowoczesne mieszkanie dla rodziny</h3>
+          <details class="project__more">
+            <summary>Opis realizacji<span class="project__plus" aria-hidden="true"></span></summary>
+            <p>Projekt wnętrz i&nbsp;kompleksowe wykończenie mieszkania w&nbsp;stanie deweloperskim dla czteroosobowej rodziny. Przestronny przedpokój z&nbsp;zabudową do przechowywania, dwie łazienki oraz kuchnia połączona z&nbsp;salonem. Nowoczesny minimalizm w&nbsp;naturalnej kolorystyce.</p>
+          </details>
         </div>
-      </div>
-      <section class="strip" tabindex="0" aria-label="Inne realizacje — przewiń w bok">
-        <figure class="photo strip__item strip__item--wide"><img src="images/realizacje/sypialnia.webp" alt="Sypialnia z tapetą w liście palmy, podświetlanym sufitem i złotym żyrandolem" width="1280" height="960" loading="lazy"><figcaption>Sypialnia</figcaption></figure>
-        <figure class="photo strip__item"><img src="images/realizacje/wc.webp" alt="WC podwieszane na tle zabudowy w drewnie, ze złotym przyciskiem spłukującym" width="720" height="1280" loading="lazy"><figcaption>Zabudowa WC</figcaption></figure>
-        <figure class="photo strip__item"><img src="images/realizacje/lazienka-kabina.webp" alt="Łazienka z kabiną prysznicową w czarnych profilach i płytkami 3D" width="720" height="1280" loading="lazy"><figcaption>Łazienka z&nbsp;kabiną</figcaption></figure>
-      </section>
+      </article>
+      <article class="project">
+        <figure class="photo project__photo"><img src="images/realizacje/lazienka-wanna.webp" alt="Łazienka z wanną: płytki wielkoformatowe, dekoracyjne płytki szkliwione, złota armatura, podświetlane lustro i listwa LED przy podłodze" width="720" height="1280" loading="lazy" style="object-position:50% 60%"></figure>
+        <div class="project__body">
+          <p class="project__meta">6&nbsp;m²<span aria-hidden="true"> · </span>Sosnowiec</p>
+          <h3>Łazienka z&nbsp;podświetleniem LED</h3>
+          <details class="project__more">
+            <summary>Opis realizacji<span class="project__plus" aria-hidden="true"></span></summary>
+            <p>Projekt i&nbsp;realizacja łazienki w&nbsp;mieszkaniu deweloperskim o&nbsp;powierzchni ok.&nbsp;50&nbsp;m². Płytki wielkoformatowe na ścianach i&nbsp;podłodze, dekoracyjne płytki szkliwione, oświetlenie LED, montaż wanny i&nbsp;WC. Zakres prac obejmował również przeniesienie punktów instalacji sanitarnej i&nbsp;grzejnika oraz układanie płytek w&nbsp;przedpokoju, kuchni i&nbsp;pralni.</p>
+          </details>
+        </div>
+      </article>
+      <article class="project">
+        <figure class="photo project__photo"><img src="images/realizacje/kuchnia-salon.webp" alt="Kuchnia w drewnianej zabudowie otwarta na salon, z linią światła LED w suficie podwieszanym" width="720" height="1280" loading="lazy" style="object-position:50% 55%"><span class="project__count" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>2</span><template><img src="images/realizacje/lazienka-prysznic.webp" alt="Łazienka z prysznicem, płytkami wielkoformatowymi, złotą armaturą podtynkową i podświetlanym lustrem" width="720" height="1280"></template></figure>
+        <div class="project__body">
+          <p class="project__meta">55&nbsp;m²<span aria-hidden="true"> · </span>Mysłowice</p>
+          <h3>Mieszkanie wykończone pod klucz</h3>
+          <details class="project__more">
+            <summary>Opis realizacji<span class="project__plus" aria-hidden="true"></span></summary>
+            <p>Projekt wnętrz i&nbsp;kompleksowe wykończenie mieszkania w&nbsp;stanie deweloperskim. Sufity podwieszane z&nbsp;płyt g-k z&nbsp;oświetleniem LED, podłogi winylowe w&nbsp;jodełkę, malowanie ścian oraz łazienka z&nbsp;płytkami wielkoformatowymi, armaturą podtynkową, prysznicem i&nbsp;WC.</p>
+          </details>
+        </div>
+      </article>
+      <article class="project project--wide">
+        <figure class="photo project__photo"><img src="images/realizacje/sypialnia.webp" alt="Sypialnia w stylu neoklasycznym z fototapetą w liście palmy, podświetlanym sufitem i złotym żyrandolem" width="1280" height="960" loading="lazy" style="object-position:56% 55%"></figure>
+        <div class="project__body">
+          <p class="project__meta">mieszkanie 120&nbsp;m²<span aria-hidden="true"> · </span>Katowice</p>
+          <h3>Sypialnia w&nbsp;stylu neoklasycznym</h3>
+          <details class="project__more">
+            <summary>Opis realizacji<span class="project__plus" aria-hidden="true"></span></summary>
+            <p>Projekt wnętrza i&nbsp;kompleksowa realizacja sypialni z&nbsp;dekoracyjną fototapetą, dwupoziomowym oświetleniem, designerskimi grzejnikami, malowaniem ścian oraz drzwiami z&nbsp;ukrytą ościeżnicą.</p>
+          </details>
+        </div>
+      </article>
+      <article class="project">
+        <figure class="photo project__photo"><img src="images/realizacje/wc.webp" alt="Zabudowa strefy WC z płyty meblowej w kolorze drewna, ze złotym przyciskiem spłukującym" width="720" height="1280" loading="lazy" style="object-position:50% 55%"></figure>
+        <div class="project__body">
+          <p class="project__meta">mieszkanie 55&nbsp;m²<span aria-hidden="true"> · </span>Mysłowice</p>
+          <h3>Zabudowa WC</h3>
+          <details class="project__more">
+            <summary>Opis realizacji<span class="project__plus" aria-hidden="true"></span></summary>
+            <p>Projekt i&nbsp;realizacja indywidualnej zabudowy strefy WC. Zamiast tradycyjnych płytek ceramicznych zastosowano płytę meblową, tworząc spójne i&nbsp;estetyczne wykończenie wnętrza.</p>
+          </details>
+        </div>
+      </article>
+      <article class="project">
+        <figure class="photo project__photo"><img src="images/realizacje/lazienka-kabina.webp" alt="Odświeżona łazienka z nową kabiną prysznicową w czarnych profilach i okrągłym lustrem" width="720" height="1280" loading="lazy" style="object-position:50% 55%"></figure>
+        <div class="project__body">
+          <p class="project__meta">Sosnowiec</p>
+          <h3>Częściowy remont i&nbsp;odświeżenie łazienki</h3>
+          <details class="project__more">
+            <summary>Opis realizacji<span class="project__plus" aria-hidden="true"></span></summary>
+            <p>Miejscowa renowacja okładzin ściennych i&nbsp;podłogowych, malowanie oraz montaż nowej kabiny prysznicowej i&nbsp;lustra. Odświeżenie wnętrza bez konieczności przeprowadzania pełnego remontu.</p>
+          </details>
+        </div>
+      </article>
+      <aside class="project project--cta" aria-label="Wycena">
+        <h3>Chcesz podobne wnętrze?</h3>
+        <p>Napisz albo zadzwoń&nbsp;— przygotujemy wycenę Twojego mieszkania.</p>
+        <a class="btn btn--primary" href="#kontakt">Bezpłatna wycena
+          <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="link" href="https://www.instagram.com/perfixremont/" target="_blank" rel="noopener">Więcej realizacji na Instagramie <span aria-hidden="true">→</span></a>
+      </aside>
     </div>
-    <a class="link" href="https://www.instagram.com/perfixremont/" target="_blank" rel="noopener">Więcej realizacji na Instagramie <span aria-hidden="true">→</span></a>
   </div>
 </section>
 

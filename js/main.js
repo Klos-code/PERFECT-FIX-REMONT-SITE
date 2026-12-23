@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ===== Dodatkowe animacje: kolejność elementów list, rysowanie ikon, tło hero =====
-  document.querySelectorAll('.stagger, .strip').forEach((list) => {
+  document.querySelectorAll('.stagger').forEach((list) => {
     [...list.children].forEach((li, i) => li.style.setProperty('--i', Math.min(i, 16)));
   });
   if (!reduceMotion) {
@@ -131,28 +131,6 @@ document.addEventListener('DOMContentLoaded', () => {
     items.forEach((el) => el.classList.add('is-in', 'is-done'));
   }
 
-  // ===== Inne realizacje: strzałki przewijania =====
-  const strip = document.querySelector('.strip');
-  if (strip) {
-    const btns = document.querySelectorAll('.others__btn');
-    const nav = document.querySelector('.others__nav');
-    const update = () => {
-      const max = strip.scrollWidth - strip.clientWidth - 2;
-      btns.forEach((b) => { b.disabled = +b.dataset.dir < 0 ? strip.scrollLeft <= 2 : strip.scrollLeft >= max; });
-      // Gdy wszystkie zdjęcia mieszczą się w rzędzie, strzałki i zatrzymanie klawiatury na pasku są zbędne
-      const fits = max <= 0;
-      if (nav) nav.classList.toggle('is-off', fits);
-      if (fits) strip.removeAttribute('tabindex'); else strip.setAttribute('tabindex', '0');
-    };
-    btns.forEach((b) => b.addEventListener('click', () => {
-      strip.scrollBy({ left: +b.dataset.dir * strip.clientWidth * 0.8, behavior: reduceMotion ? 'auto' : 'smooth' });
-    }));
-    strip.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
-    window.addEventListener('resize', update);
-    window.addEventListener('load', update);
-    requestAnimationFrame(update);
-  }
-
   // ===== Opinie: na telefonie lista przewija się w bok — wtedy da się ją przewijać także klawiaturą =====
   const reviews = document.querySelector('.reviews');
   if (reviews) {
@@ -170,40 +148,43 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(fit);
   }
 
-  // ===== Podgląd zdjęć na pełnym ekranie (galeria i „Inne realizacje”) =====
+  // ===== Podgląd zdjęć na pełnym ekranie (karty realizacji) =====
+  // Kolejność: zdjęcia kart po kolei; dodatkowe zdjęcia karty (np. wizualizacje 3D) leżą w <template> w jej <figure>
   const lb = document.getElementById('lightbox');
-  const shots = [...document.querySelectorAll('.gallery .photo img, .strip__item img')];
-  if (lb && shots.length && typeof lb.showModal === 'function') {
+  const figs = [...document.querySelectorAll('.project__photo')];
+  if (lb && figs.length && typeof lb.showModal === 'function') {
     const fig = lb.querySelector('figure');
     const cap = fig.querySelector('figcaption');
     const img = document.createElement('img');
     img.alt = '';
     fig.prepend(img);
-    // list — zdjęcia widoczne w chwili otwarcia (kuchnia z galerii jest ukryta na komputerze, bo stoi w hero)
-    let list = shots;
+    const items = [];
     let idx = 0;
     const show = (i) => {
-      idx = (i + list.length) % list.length;
-      const s = list[idx];
-      img.src = s.dataset.full || s.currentSrc || s.src;
-      img.alt = s.alt;
-      cap.textContent = s.closest('figure').querySelector('figcaption')?.textContent || s.alt;
+      idx = (i + items.length) % items.length;
+      const it = items[idx];
+      img.src = it.src;
+      img.alt = it.alt;
+      cap.textContent = it.cap;
     };
-    const open = (shot) => {
-      list = shots.filter((s) => s.closest('figure').getClientRects().length > 0);
-      show(Math.max(0, list.indexOf(shot)));
+    const open = (i) => {
+      show(i);
       document.documentElement.classList.add('lb-open');
       lb.showModal();
     };
     lb.addEventListener('close', () => document.documentElement.classList.remove('lb-open'));
-    // Na każde zdjęcie nakładamy przezroczysty przycisk — działa myszką, palcem i klawiaturą
-    shots.forEach((s) => {
-      const f = s.closest('figure');
+    figs.forEach((f) => {
+      const title = f.closest('.project').querySelector('h3').textContent.replace(/\s+/g, ' ').trim();
+      const tpl = f.querySelector('template');
+      const imgs = [f.querySelector('img'), ...(tpl ? tpl.content.querySelectorAll('img') : [])];
+      const start = items.length;
+      imgs.forEach((im, k) => items.push({ src: im.getAttribute('src'), alt: im.alt, cap: imgs.length > 1 ? `${title} · ${k + 1}/${imgs.length}` : title }));
+      // Na zdjęcie nakładamy przezroczysty przycisk — działa myszką, palcem i klawiaturą
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'photo__zoom';
-      btn.setAttribute('aria-label', 'Powiększ zdjęcie: ' + s.alt);
-      btn.addEventListener('click', () => open(s));
+      btn.setAttribute('aria-label', imgs.length > 1 ? `Zobacz zdjęcia (${imgs.length}): ${title}` : `Powiększ zdjęcie: ${title}`);
+      btn.addEventListener('click', () => open(start));
       f.classList.add('is-zoomable');
       f.append(btn);
     });
@@ -223,6 +204,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
       x0 = null;
     });
-    if (shots.length < 2) lb.querySelectorAll('.lightbox__prev,.lightbox__next').forEach((b) => { b.hidden = true; });
+    if (items.length < 2) lb.querySelectorAll('.lightbox__prev,.lightbox__next').forEach((b) => { b.hidden = true; });
   }
 });
