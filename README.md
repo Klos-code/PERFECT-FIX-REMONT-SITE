@@ -93,14 +93,14 @@ design/                    — первые макеты (3 варианта) и
 Сайт на **GitHub Pages**, домен **www.perfectfix.pl** (perfectfix.pl без www перекидывает на него) (куплен в home.pl).
 - Workflow `.github/workflows/pages.yml` при каждом пуше в ветку `claude/gracious-carson-uruxb1` собирает только файлы сайта (без `design/`, README, исходников) и публикует их.
 - В GitHub: Settings → Pages → Source: **GitHub Actions**, Custom domain: `www.perfectfix.pl`, **Enforce HTTPS** (галочку проверить: на 24.12.2026 http://www.perfectfix.pl открывался без перехода на https).
-- DNS в home.pl: 4 записи A для `perfectfix.pl` → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153; CNAME `www` → `<логин владельца репозитория>.github.io` (до передачи — `klos-code.github.io`).
+- DNS в home.pl: 4 записи A для `perfectfix.pl` → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153; CNAME `www` → `<логин владельца репозитория>.github.io` (до передачи — `klos-code.github.io`, после передачи заказчику — `hafiyatulin.github.io`).
 
 ### Передача репозитория заказчику
 
 1. Заказчик заводит бесплатный аккаунт на github.com (лучше на perfectfixremont@gmail.com, с двухфакторным входом) и сообщает логин.
 2. Если домен perfectfix.pl был подтверждён в аккаунте прежнего владельца (его Settings → Pages → Verified domains) — сначала удалить его оттуда.
-3. Репозиторий → Settings → General → внизу «Danger Zone» → **Transfer ownership** → логин заказчика. Заказчик принимает передачу по ссылке из письма (ссылка действует сутки). Код, история, настройки и workflow переезжают целиком.
-4. В home.pl поменять CNAME `www` на `<логин заказчика>.github.io`. Записи A не менять.
+3. Репозиторий → Settings → General → внизу «Danger Zone» → **Transfer ownership** → логин заказчика (`Hafiyatulin`). Заказчик принимает передачу по ссылке из письма (ссылка действует сутки). Код, история, настройки и workflow переезжают целиком.
+4. В home.pl поменять CNAME `www` на `hafiyatulin.github.io`. Записи A не менять.
 5. В репозитории у заказчика: Settings → Pages — Source: GitHub Actions, Custom domain: `www.perfectfix.pl` (дождаться зелёной проверки DNS), Enforce HTTPS. Затем Actions → «Deploy to GitHub Pages» → Run workflow.
 6. Проверить https://www.perfectfix.pl и http://perfectfix.pl (должен перекидывать на https://www). Сайт может быть недоступен от нескольких минут до часа — лучше делать вечером.
 7. Если сайт дальше поддерживает разработчик — заказчик добавляет его в Settings → Collaborators.
